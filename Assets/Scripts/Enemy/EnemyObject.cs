@@ -1,4 +1,5 @@
 using DamageNumbersPro;
+using MoreMountains.Feedbacks;
 using System;
 using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
@@ -55,6 +56,9 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
     [SerializeField] protected float stunTime = 1f;
     protected ActionTimer stunTimer;
 
+    [Header("Feel")]
+    [SerializeField] protected MMF_Player feelPlayer;
+
 
 
 
@@ -63,6 +67,10 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
             rb = GetComponent<Rigidbody>();
         if(audioSource == null) {
             audioSource = GetComponent<AudioSource>();
+        }
+
+        if(feelPlayer == null) {
+            feelPlayer = GetComponent<MMF_Player>();
         }
         attackTimer = new(attackSpeed, attackCooldown);
         stunTimer = new(stunTime);
@@ -217,6 +225,9 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
     }
 
     public virtual void TakingDamage(int amount) {
+        if(feelPlayer != null) {
+            feelPlayer.PlayFeedbacks();
+        }
         if(damageNumberPrefab != null) {
             DamageNumber dmgNumber = damageNumberPrefab.Spawn(transform.position, amount);
         }

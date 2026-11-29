@@ -25,9 +25,11 @@ public class Combat : MonoBehaviour
             if (context.started)
             {
                 animator.SetTrigger("Attack");
+                
                 playerLogic.lastAttackTime = playerLogic.time;
                 EnableHitbox(); // call from animtation later
                 SoundManager.Instance.PlayRandomSound(RandomAudioType.Whiff, audioSource);
+                ControllerDetector.Instance.TestRumble();
             }
         }
     }

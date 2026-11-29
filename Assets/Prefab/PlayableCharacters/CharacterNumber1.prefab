@@ -1344,7 +1344,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -4891755108218790807, guid: d158823e61aa62949a580bed83ee6238, type: 3}
+  - {fileID: 2100000, guid: f45894a755cd7dd46aae881d0068e454, type: 2}
   - {fileID: 2100000, guid: 43d1f0d06d9c004438a9808a0277a133, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -1996,6 +1996,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Combat
   attackHitbox: {fileID: 687988056233343392}
   audioSource: {fileID: 0}
+  rageParticleSystem: {fileID: 0}
 --- !u!65 &687988056233343392
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2029,6 +2030,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 419690b00386470409a8f7f3ab1779b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  playerSounds:
+    soundDict: []
   playerIndex: 0
   health: 100
   damage: 10
@@ -2041,6 +2044,9 @@ MonoBehaviour:
   attackDuration: 0.05
   rageAttackCooldown: 0.05
   rageAttackDuration: 0.05
+  knockedDownTime: 10
+  killStreakTime: 0
+  killstreakDuration: 3
   time: 0
   score: 0
   pointsPerKill: 100
@@ -2051,6 +2057,7 @@ MonoBehaviour:
   stunned: 0
   stunTimeLeft: 0
   throwChargeStartTime: 0
+  scoreLossOnDeath: 1000
 --- !u!82 &2619047880096278009
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2160,6 +2167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de89c9c72ad1cdb42bc84b650e2d893e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackSphere
+  radius: 3
   sphereOffset: {x: 0, y: 0, z: 0}
   attackLayers:
     serializedVersion: 2

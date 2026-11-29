@@ -19,6 +19,7 @@ public class PlayerSlot {
     public Gamepad gamepad;
     public bool isConnected;
     public ControllerGlyphsScriptableObject controllerGlyphs;
+    public Coroutine rumbleRoutine;
 }
 
 public enum ControllerDetectorState {
@@ -31,12 +32,16 @@ public class ControllerDetector : MonoBehaviour
 {
     public static ControllerDetector Instance;
 
+    [SerializeField] private RumbleLogic rumble;
+    
+
     [SerializeField] private Dictionary<ControllerTypes, ControllerGlyphsScriptableObject> masterGlyphLibrary;
     public PlayerSlot[] slots = new PlayerSlot[4];
     [SerializeField] ControllerDetectorState currentState = ControllerDetectorState.CharacterSelect;
     //this one will follow around the scenes so it will not be destroyed,
     //handle what happens when you add a controller or drop a controller in scenes
     [SerializeField] List<Gamepad> activeGamepads;
+    [SerializeField] RumbleType testRumble = RumbleType.Shock;
     IDisposable anyButtonListener;
 
     private void Awake() {
@@ -149,6 +154,7 @@ public class ControllerDetector : MonoBehaviour
                 break;
             case ControllerDetectorState.Gameplay:
                 Debug.Log("This is GameplayJoin");
+                rumble.StartRumble(RumbleLevel.High, RumbleType.Shock, slots[playerId].gamepad);
                 break;
         }
     }
@@ -188,6 +194,17 @@ public class ControllerDetector : MonoBehaviour
         }
 
         return null;
+    }
+
+    [Button("Test rumble of first controller")]
+    public void TestRumble() {
+        Gamepad gamepad = slots[0].gamepad;
+        if(gamepad == null) {
+            Debug.Log("No controller on first slot");
+            return;
+        }
+
+        rumble.StartRumble(RumbleLevel.High, testRumble, gamepad);
     }
 
 }

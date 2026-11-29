@@ -1,9 +1,12 @@
 using UnityEngine;
+using MoreMountains;
+using MoreMountains.Feedbacks;
 
 [RequireComponent(typeof(AttackSphere), typeof(ComboObject))]
 public class NewEnemy : EnemyObject{
     public ComboObject comboScript;
     public AttackSphere attackSphere;
+
 
     protected override void AwakeLoad() {
         comboScript = GetComponent<ComboObject>();

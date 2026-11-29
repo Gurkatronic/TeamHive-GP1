@@ -106,6 +106,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
         Debug.Log("player took damage: " + damage);
         health -= damage;
         audioSource.PlayOneShot(GetSoundEffect(PlayerSoundType.Hurt));
+        
 
         if (hasRelic)
         {

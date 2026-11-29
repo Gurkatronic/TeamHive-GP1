@@ -1344,7 +1344,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -4891755108218790807, guid: d158823e61aa62949a580bed83ee6238, type: 3}
+  - {fileID: 2100000, guid: f45894a755cd7dd46aae881d0068e454, type: 2}
   - {fileID: 2100000, guid: 43d1f0d06d9c004438a9808a0277a133, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -2031,6 +2031,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de89c9c72ad1cdb42bc84b650e2d893e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackSphere
+  radius: 3
+  sphereOffset: {x: 0, y: 0, z: 0}
   attackLayers:
     serializedVersion: 2
     m_Bits: 4352

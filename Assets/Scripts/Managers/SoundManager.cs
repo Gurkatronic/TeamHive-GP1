@@ -153,11 +153,13 @@ public class SoundManager : MonoBehaviour
     }
 
     public void StartMusic() {
-        //bgSoundSource.Play(); i dont like this line
+        if(bgSoundSource != null)
+            bgSoundSource.Play(); 
     }
 
     public void StopMusic() {
-        bgSoundSource.Stop();
+        if (bgSoundSource != null)
+            bgSoundSource.Stop();
     }
 
 
