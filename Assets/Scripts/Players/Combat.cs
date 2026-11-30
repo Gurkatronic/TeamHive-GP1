@@ -58,13 +58,9 @@ private void Awake()
         attackHitbox.enabled = true;
         //spela ljud om ingen collider är damageble, annars annat ljud, använd bool i OnTriggerEnter för att kolla om det är damageble eller inte
     }
-
-    void Update()
-    {
-        if (attackHitbox.enabled && playerLogic.time - playerLogic.lastAttackTime > playerLogic.attackDuration)
-        {
-            //attackHitbox.enabled = false;
-        }
+    
+    public void DisableHitbox() {
+        attackHitbox.enabled = false;
     }
 
     void OnTriggerEnter(Collider other)

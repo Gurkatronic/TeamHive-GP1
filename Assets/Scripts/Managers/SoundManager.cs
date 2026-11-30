@@ -134,12 +134,12 @@ public class SoundManager : MonoBehaviour
     }
 
     public void Awake() {
-        if(Instance != this) {
-            Instance = this;
+        if (Instance != null && Instance != this) {
+            Destroy(gameObject);
+            return;
         }
-        else {
-            Destroy(this.gameObject);
-        }
+        Instance = this;
+
         Debug.Log("soundmanager");
         for(int i = 0; i < randomAudios.Count; i++) {
             for(int x = 0; x < randomAudios[i].audioClips.Length; x++) {

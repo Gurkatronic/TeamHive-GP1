@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89cb484517341a54c922c240bbb25f61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieEnemy
-  searchMethod: 0
+  searchMethod: 1
   currentState: 5
   spawnTime: 0.5
   audioSource: {fileID: 0}
