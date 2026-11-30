@@ -19,12 +19,15 @@ namespace RetroShadersPro.URP
             Shader.SetGlobalInteger("_RetroPixelSize", 1);
         }
 
-        public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
-        {
+        public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData) {
+            var cameraData = renderingData.cameraData;
+            if (cameraData.isPreviewCamera || cameraData.cameraTargetDescriptor.width <= 0 || cameraData.cameraTargetDescriptor.height <= 0) {
+                return;
+            }
+
             var settings = VolumeManager.instance.stack.GetComponent<CRTSettings>();
 
-            if (settings != null && settings.IsActive())
-            {
+            if (settings != null && settings.IsActive()) {
 #if UNITY_6000_0_OR_NEWER
                 pass.CreateInterlacingTexture();
 #endif
@@ -32,8 +35,7 @@ namespace RetroShadersPro.URP
                 renderer.EnqueuePass(pass);
             }
 
-            if (settings == null || !settings.showInSceneView.value || !settings.IsActive())
-            {
+            if (settings == null || !settings.showInSceneView.value || !settings.IsActive()) {
                 Shader.SetGlobalInteger("_RetroPixelSize", 1);
             }
         }

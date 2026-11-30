@@ -74,10 +74,10 @@ MonoBehaviour:
     m_Value: 1
   useBarrelDistortion:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   distortionStrength:
     m_OverrideState: 1
-    m_Value: 0.01
+    m_Value: 0
   distortionSmoothing:
     m_OverrideState: 1
     m_Value: 0.0243
@@ -108,7 +108,7 @@ MonoBehaviour:
     m_Value: {r: 0, g: 0, b: 0, a: 1}
   scaleParameters:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   verticalReferenceResolution:
     m_OverrideState: 0
     m_Value: 1080
@@ -120,7 +120,7 @@ MonoBehaviour:
     m_Value: {fileID: 2800000, guid: fd8088cbd398ed140b8ecad39f98e566, type: 3}
     dimension: 1
   rgbStrength:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0
   scanlineTex:
     m_OverrideState: 1
@@ -128,7 +128,7 @@ MonoBehaviour:
     dimension: 1
   scanlineStrength:
     m_OverrideState: 1
-    m_Value: 0.4
+    m_Value: 0.2
   scanlineSize:
     m_OverrideState: 1
     m_Value: 10

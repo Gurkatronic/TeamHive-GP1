@@ -29,7 +29,6 @@ public class Combat : MonoBehaviour
                 playerLogic.lastAttackTime = playerLogic.time;
                 EnableHitbox(); // call from animtation later
                 SoundManager.Instance.PlayRandomSound(RandomAudioType.Whiff, audioSource);
-                ControllerDetector.Instance.TestRumble();
             }
         }
     }

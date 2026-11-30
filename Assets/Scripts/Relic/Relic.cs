@@ -178,6 +178,7 @@ public class Relic : MonoBehaviour, IDamageable
     {
         Collider[] hitColliders = Physics.OverlapSphere(transform.position, radius, affectedLayers);
         audioSource.PlayOneShot(sounds.shockWaveSound);
+        JuiceManager.Instance.RelicTakingDamage();
 
         foreach (Collider hit in hitColliders)
         {

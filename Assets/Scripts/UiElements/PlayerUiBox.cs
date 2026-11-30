@@ -1,4 +1,5 @@
 using DamageNumbersPro;
+using MoreMountains.Feedbacks;
 using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
@@ -11,10 +12,13 @@ public class PlayerUiBox : MonoBehaviour
     [SerializeField] Image rageBarFill;
     [SerializeField] TextMeshProUGUI scoreMesh;
     [SerializeField] DamageNumberGUI pointPop;
+
+    [SerializeField] MMF_Player numberFeelPlayer;
+    MMF_TMPCountTo counterFeedback;
     public int currentScore = 0;
 
     private void Awake() {
-        
+        counterFeedback = numberFeelPlayer.GetFeedbackOfType<MMF_TMPCountTo>();
     }
 
     public void FillBox() {
@@ -28,11 +32,14 @@ public class PlayerUiBox : MonoBehaviour
     }
 
     public void AddScore(int amount) {
-
+        counterFeedback.CountFrom = currentScore;
         currentScore += amount;
+        counterFeedback.CountTo = currentScore;
+        //numberFeelPlayer.Initialization();
+        numberFeelPlayer.PlayFeedbacks();
         //added some basic floating number to the Ui part. This is a prefab that can be modified.
         DamageNumber newPop = pointPop.SpawnGUI(scoreMesh.rectTransform, new Vector3(0, 0, 0), amount);
-        scoreMesh.text = currentScore.ToString(); //Maybe some counter animation can be added here
+        //scoreMesh.text = currentScore.ToString(); //Maybe some counter animation can be added here
     }
 
     [Button("Test popping numbers")]
