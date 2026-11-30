@@ -105,7 +105,7 @@ Material:
     - _FilterMode: 1
     - _LightMode: 1
     - _ReceiveShadowsMode: 0
-    - _ResolutionLimit: 360
+    - _ResolutionLimit: 320
     - _SnapMode: 2
     - _SnapsPerUnit: 64
     - _WrapMode: 1

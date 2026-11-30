@@ -15,9 +15,11 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     public bool rageMode = false;
     public float attackCooldown = 0.2f;
     public float lastAttackTime = 0f;
-    public float attackDuration = 0.05f;
+    public float attackDuration = 0.5f;
     public float rageAttackCooldown = 0.05f;
-    public float rageAttackDuration = 0.02f;
+    public float rageAttackDuration = 0.3f;
+    public float attackWindow = 0.3f;
+    public int[] attacks = { 20, 15, 30 };
     public float knockedDownTime = 10f;
     public float killStreakTime;
     [SerializeField] private float killstreakDuration = 3f;
@@ -56,6 +58,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
         if (killStreakTime < time)
         {
             killStreak = 0;
+            UiManager.Instance.ChangeRage(playerIndex, 0);
             if (rageMode)
             {
                 RageEnded();
@@ -89,6 +92,9 @@ public class PlayerLogic : MonoBehaviour, IDamageable
             score += Mathf.RoundToInt(pointsPerKill * GetScoreMultiplier());
             GameManager.Instance.uiManager.IncreaseScore(playerIndex, Mathf.RoundToInt(pointsPerKill * GetScoreMultiplier()));
             killStreak++;
+            float killstreakNormalize = Mathf.Clamp01((float)killStreak / (float)streakNeededForRage);
+            
+            UiManager.Instance.ChangeRage(playerIndex, killstreakNormalize);
             killStreakTime = time + killstreakDuration;
         }
     }
@@ -106,7 +112,6 @@ public class PlayerLogic : MonoBehaviour, IDamageable
         Debug.Log("player took damage: " + damage);
         health -= damage;
         audioSource.PlayOneShot(GetSoundEffect(PlayerSoundType.Hurt));
-        
 
         if (hasRelic)
         {
@@ -163,6 +168,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     public void RageEnded()
     {
         rageMode = false;
+        UiManager.Instance.ChangeRage(playerIndex, 0);
         combat.rageParticleSystem.Stop();
     }
     public void SendAudioClips(PlayerSounds psound) {

@@ -9,8 +9,10 @@ public class Combat : MonoBehaviour
     [SerializeField] AudioSource audioSource;
     public ParticleSystem rageParticleSystem;
     private Animator animator;
+    int attackNumber = 0;
 
-    private void Awake()
+
+private void Awake()
     {
         playerLogic = GetComponent<PlayerLogic>();
         audioSource = GetComponent<AudioSource>();
@@ -24,9 +26,27 @@ public class Combat : MonoBehaviour
         {
             if (context.started)
             {
+                AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+                if (stateInfo.IsName("Jab"))
+                {
+                    attackNumber = 0;
+                }
+                else if (stateInfo.IsName("Headbutt"))
+                {
+                    attackNumber = 1;
+                }
+                else if (stateInfo.IsName("Uppercut"))
+                {
+                    attackNumber = 2;
+                }
+                else
+                {
+                    attackNumber = 0;
+                }
+
+                //attackNumber++;
                 animator.SetTrigger("Attack");
-                
-                playerLogic.lastAttackTime = playerLogic.time;
                 EnableHitbox(); // call from animtation later
                 SoundManager.Instance.PlayRandomSound(RandomAudioType.Whiff, audioSource);
             }
@@ -43,7 +63,7 @@ public class Combat : MonoBehaviour
     {
         if (attackHitbox.enabled && playerLogic.time - playerLogic.lastAttackTime > playerLogic.attackDuration)
         {
-            attackHitbox.enabled = false;
+            //attackHitbox.enabled = false;
         }
     }
 
@@ -60,7 +80,8 @@ public class Combat : MonoBehaviour
                 IDamageable damageable = other.GetComponent<IDamageable>();
                 if (damageable != null)
                 {
-                    playerLogic.AddKills(damageable.OnDamage(playerLogic.damage));
+                    int rnd = UnityEngine.Random.Range(0, 6);
+                    playerLogic.AddKills(damageable.OnDamage(playerLogic.attacks[attackNumber]+rnd));
                 }
             }
 
@@ -72,9 +93,9 @@ public class Combat : MonoBehaviour
                 IDamageable damageable = other.GetComponent<IDamageable>();
                 if (damageable != null)
                 {
-                    playerLogic.AddKills(damageable.OnDamage(playerLogic.damage));
+                    int rnd = UnityEngine.Random.Range(0, 6);
+                    playerLogic.AddKills(damageable.OnDamage(playerLogic.attacks[attackNumber]+rnd));
                     SoundManager.Instance.PlayRandomSound(RandomAudioType.Punch, audioSource);
-                    Debug.Log("Player attacked here <-------------------------");
                     if (playerLogic.killStreak >= playerLogic.streakNeededForRage)
                     {
                         audioSource.PlayOneShot(playerLogic.GetSoundEffect(PlayerSoundType.Ragemode));

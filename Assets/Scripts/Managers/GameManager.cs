@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
+    [SerializeField]
+    Transform[] playerSpawns;
     [SerializeField] PlayerInputManager playerInputManager;
     [SerializeField] ScoreManager scoreManager;
     [SerializeField] RoomEnemySpawner roomEnemySpawner;
@@ -68,6 +70,7 @@ public class GameManager : MonoBehaviour
             PlayerSlot playerSlot = currentSession.playerSlots[i];
             GameObject prefab = currentSession.activePlayers[i].characterPrefab;
             PlayerInput player = PlayerInput.Instantiate(prefab, playerIndex: playerSlot.slotIndex, controlScheme: "Gamepad", pairWithDevice: playerSlot.gamepad);
+            player.transform.position = playerSpawns[i].position;
             PlayerLogic pLogic = player.GetComponent<PlayerLogic>();
             if (debugPlayerSounds[i] != null) {
                 pLogic.SendAudioClips(debugPlayerSounds[i]);

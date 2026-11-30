@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using System;
 using UnityEngine;
 
@@ -50,10 +51,18 @@ public class Relic : MonoBehaviour, IDamageable
     Collider relicCollider;
     float cooldownTimer = 0f;
 
+    [SerializeField] MMF_Player feelPlayerHit;
+    [SerializeField] MMF_Player feelPlayerPickedUp;
+    [SerializeField] MMF_Player feelPlayerGlow;
+    [SerializeField] float lowBeepDuration = 0.1f;
+    [SerializeField] float highBeepDuration = 1f;
+    MMF_Light glowLight;
+
     private void Awake()
     {
         damageProtectTimer = new(protectMaxTime);
         relicCollider = GetComponent<Collider>();
+        glowLight = feelPlayerGlow.GetFeedbackOfType<MMF_Light>();
         relicCollider.isTrigger = true;
 
         if (Instance != null && Instance != this)
@@ -101,6 +110,12 @@ public class Relic : MonoBehaviour, IDamageable
             }
         }
 
+        float glowTickTime = Mathf.Lerp(highBeepDuration, lowBeepDuration, holdTimer / maxHoldTime);
+        glowLight.Duration = glowTickTime;
+        if(holdTimer > 0.1f && !feelPlayerGlow.IsPlaying) {
+            feelPlayerGlow.PlayFeedbacks();
+        }
+
 
         if(damageProtectActive) {
             if(damageProtectTimer.UpdateTimer()) {
@@ -132,6 +147,7 @@ public class Relic : MonoBehaviour, IDamageable
         holder.hasRelic = true;
         holder.throwChargeStartTime = 0f;
         relicCollider.enabled = false;
+        feelPlayerPickedUp.PlayFeedbacks();
         Debug.Log("relic picked up by " + player.name);
     }
 
@@ -143,6 +159,7 @@ public class Relic : MonoBehaviour, IDamageable
         holder = null;
         cooldownTimer = pickupCooldown;
         audioSource.PlayOneShot(sounds.dropSound);
+        feelPlayerPickedUp.PlayFeedbacks();
         Debug.Log("relic dropped");
     }
 
@@ -179,6 +196,7 @@ public class Relic : MonoBehaviour, IDamageable
         Collider[] hitColliders = Physics.OverlapSphere(transform.position, radius, affectedLayers);
         audioSource.PlayOneShot(sounds.shockWaveSound);
         JuiceManager.Instance.RelicTakingDamage();
+        feelPlayerHit.PlayFeedbacks();
 
         foreach (Collider hit in hitColliders)
         {

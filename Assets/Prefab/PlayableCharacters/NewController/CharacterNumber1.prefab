@@ -1905,9 +1905,11 @@ MonoBehaviour:
   rageMode: 0
   attackCooldown: 0.2
   lastAttackTime: 0
-  attackDuration: 0.05
+  attackDuration: 0.5
   rageAttackCooldown: 0.05
-  rageAttackDuration: 0.05
+  rageAttackDuration: 0.3
+  attackWindow: 0.3
+  attacks: 140000000f0000001e000000i
   knockedDownTime: 10
   killStreakTime: 0
   killstreakDuration: 5
@@ -2031,8 +2033,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de89c9c72ad1cdb42bc84b650e2d893e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackSphere
-  radius: 3
-  sphereOffset: {x: 0, y: 0, z: 0}
   attackLayers:
     serializedVersion: 2
     m_Bits: 4352
@@ -2095,7 +2095,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   maxAccelForceFactorFromDot: 2
   forceScale: {x: 1, y: 0, z: 1}
-  jumpForce: 1700
+  jumpForce: 5000
   fallGravityMultiplier: 2.5
   lowJumpGravityMultiplier: 3
   coyoteTime: 0.15

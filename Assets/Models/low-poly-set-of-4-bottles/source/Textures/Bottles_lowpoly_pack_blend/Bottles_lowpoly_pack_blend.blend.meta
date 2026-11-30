@@ -1,14 +1,9 @@
 fileFormatVersion: 2
-guid: 65f90a60c7bf76d498dd9da51b35f290
+guid: fb239d27f602f764d9a30236d6eedb24
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: zombie_color
-    second: {fileID: 2800000, guid: 119c4356e8bf0ed41a031d218d2b6e98, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0

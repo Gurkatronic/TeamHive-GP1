@@ -162,13 +162,49 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: -7876431955437532630, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 21.348639
+      objectReference: {fileID: 0}
+    - target: {fileID: -7876431955437532630, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.0000005066385
+      objectReference: {fileID: 0}
+    - target: {fileID: -7876431955437532630, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.000001621824
+      objectReference: {fileID: 0}
     - target: {fileID: -7563668028952418831, guid: c0008055677107448869f298bf559b68, type: 3}
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: -7161959650214743221, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -13.299698
+      objectReference: {fileID: 0}
+    - target: {fileID: -7161959650214743221, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.00000037646709
+      objectReference: {fileID: 0}
+    - target: {fileID: -7161959650214743221, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.0000032291027
+      objectReference: {fileID: 0}
     - target: {fileID: -6866105023718969140, guid: c0008055677107448869f298bf559b68, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -5744050511755798326, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -73.54829
+      objectReference: {fileID: 0}
+    - target: {fileID: -5744050511755798326, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.00004823459
+      objectReference: {fileID: 0}
+    - target: {fileID: -5744050511755798326, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.000046259804
       objectReference: {fileID: 0}
     - target: {fileID: -5307618062908876622, guid: c0008055677107448869f298bf559b68, type: 3}
       propertyPath: m_Layer
@@ -178,9 +214,45 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: -3642139261747841704, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 35.55705
+      objectReference: {fileID: 0}
+    - target: {fileID: -3642139261747841704, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.0000031309635
+      objectReference: {fileID: 0}
+    - target: {fileID: -3642139261747841704, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.000009764387
+      objectReference: {fileID: 0}
     - target: {fileID: -2239023705709635774, guid: c0008055677107448869f298bf559b68, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -198452728511999690, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -10.770859
+      objectReference: {fileID: 0}
+    - target: {fileID: -198452728511999690, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.00000022314079
+      objectReference: {fileID: 0}
+    - target: {fileID: -198452728511999690, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.0000033598715
+      objectReference: {fileID: 0}
+    - target: {fileID: 903540478181927919, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -6.4579115
+      objectReference: {fileID: 0}
+    - target: {fileID: 903540478181927919, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -0.00000013237786
+      objectReference: {fileID: 0}
+    - target: {fileID: 903540478181927919, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.000003953456
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c0008055677107448869f298bf559b68, type: 3}
       propertyPath: m_Name
@@ -209,6 +281,14 @@ PrefabInstance:
     - target: {fileID: 7036213049465896255, guid: c0008055677107448869f298bf559b68, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8417361359673230750, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: c0008055677107448869f298bf559b68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -89.98021
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -247,6 +327,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c0008055677107448869f298bf559b68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 124784346500634075}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c0008055677107448869f298bf559b68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7767789708067276197}
   m_SourcePrefab: {fileID: 100100000, guid: c0008055677107448869f298bf559b68, type: 3}
 --- !u!1 &2837438697994968716 stripped
 GameObject:
@@ -432,6 +515,7 @@ MonoBehaviour:
   moveSpeed: 20
   stunTime: 1
   feelPlayer: {fileID: 124784346500634075}
+  animator: {fileID: 7767789708067276197}
   comboScript: {fileID: 0}
   attackSphere: {fileID: 0}
 --- !u!114 &5412361749903383322
@@ -667,6 +751,7 @@ MonoBehaviour:
   InScriptDrivenPause: 0
   FeedbacksList:
   - rid: 6933265908757692687
+  - rid: 423494086134857736
   PlayMode: 0
   SequentialDelay: 0
   KeepPlayModeChanges: 0
@@ -682,6 +767,97 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 423494086134857736
+      type: {class: MMF_Flicker, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+      data:
+        Active: 1
+        UniqueID: 804114878
+        Label: Flicker
+        OriginalLabel: Flicker
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          IgnoreFeedbackDurationForRepeats: 0
+          PlayCount: 0
+          LimitPlayCount: 0
+          MaxPlayCount: 3
+          SetPlayCountToZeroOnReset: 0
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        AutomatedMultipleTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+          IncludeChildren: 1
+          IncludeInactive: 0
+          ListMode: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        AutomaticShakerSetupButton:
+          ButtonText: 
+        Owner: {fileID: 124784346500634075}
+        DebugActive: 0
+        BoundRenderer: {fileID: 5175117004684877663}
+        ExtraBoundRenderers: []
+        Mode: 0
+        PropertyName: _Tint
+        FlickerDuration: 0.2
+        FlickerPeriod: 0.04
+        FlickerColor: {r: 1, g: 0.078431375, b: 0.078431375, a: 1}
+        MaterialIndexes: 
+        UseMaterialPropertyBlocks: 0
+        SpriteRendererTextureProperty: _MainTex
     - rid: 6933265908757692687
       type: {class: MMF_ScaleSpring, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
@@ -776,6 +952,33 @@ MonoBehaviour:
         MoveToScaleMax: {x: 2, y: 2, z: 2}
         BumpScaleMin: {x: 20, y: 20, z: 20}
         BumpScaleMax: {x: 30, y: 30, z: 30}
+--- !u!95 &7767789708067276197
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4593853185200908176}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d0d152b5ee1b32b4393ca3b184991c8d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!137 &5175117004684877663 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8417361359673230750, guid: c0008055677107448869f298bf559b68, type: 3}
+  m_PrefabInstance: {fileID: 3675444102381394625}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6731799555907141108
 PrefabInstance:
   m_ObjectHideFlags: 0

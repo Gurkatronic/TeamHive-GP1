@@ -29,7 +29,7 @@ public class GoofyPlayerController : MonoBehaviour {
     [SerializeField] private Vector3 forceScale = new Vector3(1f, 0f, 1f);
 
     [Header("Jump & Gravity")]
-    [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private float jumpForce = 1000f;
     [SerializeField] private float fallGravityMultiplier = 2.5f;
     [SerializeField] private float lowJumpGravityMultiplier = 3f;
     [SerializeField] private float coyoteTime = 0.15f;
@@ -144,8 +144,11 @@ public class GoofyPlayerController : MonoBehaviour {
     private void FixedUpdate() {
         UpdateFloating();
         UpdateUprightForce();
-        UpdateMovement();
-        HandleJumpAndFall();
+        if (!playerLogic.stunned && !playerLogic.knockedDown)
+        {
+            UpdateMovement();
+            HandleJumpAndFall();
+        }
     }
 
     private void UpdateFloating() { //This is to handle the spring, with a raycast
@@ -230,8 +233,9 @@ public class GoofyPlayerController : MonoBehaviour {
             Vector3 vel = rb.linearVelocity;
             vel.y = 0f;
             rb.linearVelocity = vel;
+            Vector3 forceUp = (new Vector3(0f, 0.1f, 0f)) + (transform.forward);
 
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            rb.AddForce(forceUp * jumpForce, ForceMode.Impulse);
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;
             isGrounded = false;

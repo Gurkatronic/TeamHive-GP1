@@ -58,6 +58,7 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
 
     [Header("Feel")]
     [SerializeField] protected MMF_Player feelPlayer;
+    [SerializeField] protected Animator animator;
 
 
 
@@ -175,6 +176,7 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
             }
         }
         else if(targetInRange) {
+            animator.SetTrigger("Attack");
             currentState = EnemyState.AttackCharge;
         }
     }
