@@ -41,7 +41,7 @@ public class NewEnemy : EnemyObject{
         Vector3 moveDir = trackTarget.position - transform.position;
         moveDir.Normalize();
 
-        rb.AddForce(moveDir * moveSpeed);
+        rb.AddForce(moveDir * moveSpeed, ForceMode.Acceleration);
         base.FixedMove();
     }
 

@@ -9,7 +9,6 @@ public class AttackSphere : MonoBehaviour
     public LayerMask attackLayers;
 
     public Collider[] Attack() {
-        Debug.Log("Calling attack");
         return Physics.OverlapSphere(transform.position + sphereOffset, radius, attackLayers);
     }
 

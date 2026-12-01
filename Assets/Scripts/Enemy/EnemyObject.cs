@@ -3,7 +3,7 @@ using MoreMountains.Feedbacks;
 using System;
 using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
-public abstract class EnemyObject : MonoBehaviour, IDamageable {
+public abstract class EnemyObject : MonoBehaviour, IDamageable, IPunchable {
     [Serializable]
     protected enum EnemyState {
         Attacking,
@@ -11,7 +11,8 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
         Stunned,
         Searching,
         Moving,
-        Spawning
+        Spawning,
+        Disabled
     }
     protected enum EnemySearchMethod {
         OnlyRelic,
@@ -59,6 +60,9 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
     [Header("Feel")]
     [SerializeField] protected MMF_Player feelPlayer;
     [SerializeField] protected Animator animator;
+
+    //Actions
+    public Action<EnemyObject> enemyDead;
 
 
 
@@ -208,6 +212,7 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
     }
 
     protected virtual void EnemyDead() {
+        enemyDead?.Invoke(this);
         Debug.LogWarning("ENEMY DEAD");
         Destroy(gameObject);
     }
@@ -233,5 +238,18 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable {
         if(damageNumberPrefab != null) {
             DamageNumber dmgNumber = damageNumberPrefab.Spawn(transform.position, amount);
         }
+    }
+
+    public void RemoveMe() {
+        currentState = EnemyState.Disabled;
+        EnemyDead();
+    }
+
+    public void Impact(Vector3 fromPos) {
+        Debug.Log("this is triggering");
+        Vector3 rotateVector = new Vector3(40, 10, 0);
+        Vector3 moveDir = (fromPos - transform.position).normalized;
+        rb.AddTorque(rotateVector * 300, ForceMode.Impulse);
+        rb.AddForce(moveDir * 50, ForceMode.Impulse);
     }
 }

@@ -84,10 +84,10 @@ MonoBehaviour:
   - title: Minimal
     position:
       serializedVersion: 2
-      x: 672
-      y: -517
-      width: 484
-      height: 1016
+      x: 148
+      y: -793
+      width: 1007
+      height: 1290
     contents:
     - model: {fileID: 114023846229194376}
       id: 0
@@ -102,10 +102,10 @@ MonoBehaviour:
   categories: []
   uiBounds:
     serializedVersion: 2
-    x: 150
-    y: -515
-    width: 1005
-    height: 1551
+    x: 148
+    y: -793
+    width: 1007
+    height: 1829
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -415,7 +415,7 @@ MonoBehaviour:
   - {fileID: 8926484042661614551}
   - {fileID: 8926484042661614568}
   - {fileID: 8926484042661614601}
-  m_UIPosition: {x: 698, y: -456}
+  m_UIPosition: {x: 173, y: -734}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:

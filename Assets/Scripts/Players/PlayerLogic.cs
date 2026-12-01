@@ -111,6 +111,8 @@ public class PlayerLogic : MonoBehaviour, IDamageable
 
         Debug.Log("player took damage: " + damage);
         health -= damage;
+        float healthPercentage = (float)health / 100f;
+        UiManager.Instance.ChangeHealth(playerIndex, healthPercentage);
         audioSource.PlayOneShot(GetSoundEffect(PlayerSoundType.Hurt));
 
         if (hasRelic)
@@ -145,6 +147,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
         knockedDown = false;
         health = 100;
         killStreak = 0;
+        UiManager.Instance.ChangeHealth(playerIndex, 1f);
         // animation switch to normal state
     }
 
@@ -168,6 +171,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     public void RageEnded()
     {
         rageMode = false;
+        combat.RageDeactivated();
         UiManager.Instance.ChangeRage(playerIndex, 0);
         combat.rageParticleSystem.Stop();
     }

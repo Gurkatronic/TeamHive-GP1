@@ -35,6 +35,7 @@ public class RoomEnemySpawner : MonoBehaviour
         EnemyObject spawnedEnemy = Instantiate(spawnableEnemies[Random.Range(0, max)]);
         spawnedEnemy.SpawnEnemy(GetSpawnPosition());
         activeEnemies.Add(spawnedEnemy);
+        spawnedEnemy.enemyDead += RemoveActiveEnemy;
     }
 
     Vector3 GetSpawnPosition() {
@@ -50,5 +51,16 @@ public class RoomEnemySpawner : MonoBehaviour
 
 
         return spawnPos;
+    }
+
+    void RemoveActiveEnemy(EnemyObject enemyObject) {
+        enemyObject.enemyDead -= RemoveActiveEnemy;
+        activeEnemies.Remove(enemyObject);
+    }
+
+    public void UnloadEnemies() {
+        for(int i = activeEnemies.Count-1; i >= 0; i-- ) {
+            activeEnemies[i].RemoveMe();
+        }
     }
 }

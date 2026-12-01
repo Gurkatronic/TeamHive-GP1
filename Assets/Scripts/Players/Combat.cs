@@ -1,12 +1,16 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class Combat : MonoBehaviour
 {
     PlayerLogic playerLogic;
     [SerializeField] BoxCollider attackHitbox;
     [SerializeField] AudioSource audioSource;
+    [SerializeField] AttackSphere attackSphere;
+    [SerializeField] LayerMask normalAttackLayers;
+    [SerializeField] LayerMask rageAttackLayers;
     public ParticleSystem rageParticleSystem;
     private Animator animator;
     int attackNumber = 0;
@@ -17,6 +21,7 @@ private void Awake()
         playerLogic = GetComponent<PlayerLogic>();
         audioSource = GetComponent<AudioSource>();
         animator = GetComponentInChildren<Animator>();
+        attackSphere.attackLayers = normalAttackLayers;
     }
     public void OnAttack(InputAction.CallbackContext context)
     {
@@ -47,7 +52,7 @@ private void Awake()
 
                 //attackNumber++;
                 animator.SetTrigger("Attack");
-                EnableHitbox(); // call from animtation later
+                Attack();
                 SoundManager.Instance.PlayRandomSound(RandomAudioType.Whiff, audioSource);
             }
         }
@@ -58,49 +63,88 @@ private void Awake()
         attackHitbox.enabled = true;
         //spela ljud om ingen collider är damageble, annars annat ljud, använd bool i OnTriggerEnter för att kolla om det är damageble eller inte
     }
+
+    public void Attack() {
+        HandleAttack(attackSphere.Attack());
+    }
+
+    void HandleAttack(Collider[] colliders) {
+        Debug.Log("Collided with " + colliders.Length);
+        for(int i = 0; i < colliders.Length; i++) {
+
+            if (colliders[i].gameObject != gameObject) {
+
+                if (colliders[i].TryGetComponent(out IPunchable ipunch)) {
+                    ipunch.Impact(transform.position);
+                }
+                if (colliders[i].TryGetComponent(out IDamageable idamage)) {
+                    int damageRand = Random.Range(0, 6);
+                    SoundManager.Instance.PlayRandomSound(RandomAudioType.Punch, audioSource);
+                    playerLogic.AddKills(idamage.OnDamage(playerLogic.attacks[attackNumber] + damageRand));
+
+                    if (playerLogic.killStreak >= playerLogic.streakNeededForRage)
+                        RageActivated();
+                }
+            }
+
+        }
+    }
     
     public void DisableHitbox() {
         attackHitbox.enabled = false;
     }
 
-    void OnTriggerEnter(Collider other)
-    {
-        if(other.TryGetComponent(out IPunchable ipunch))
-        {
-            ipunch.Impact(transform.position);
-        }
-        if (playerLogic.rageMode)
-        {
-            if (other != this)
-            {
-                IDamageable damageable = other.GetComponent<IDamageable>();
-                if (damageable != null)
-                {
-                    int rnd = UnityEngine.Random.Range(0, 6);
-                    playerLogic.AddKills(damageable.OnDamage(playerLogic.attacks[attackNumber]+rnd));
-                }
-            }
+    public void RageActivated() {
 
-        }
-        else
-        {
-            if (other.CompareTag("Enemy"))
-            {
-                IDamageable damageable = other.GetComponent<IDamageable>();
-                if (damageable != null)
-                {
-                    int rnd = UnityEngine.Random.Range(0, 6);
-                    playerLogic.AddKills(damageable.OnDamage(playerLogic.attacks[attackNumber]+rnd));
-                    SoundManager.Instance.PlayRandomSound(RandomAudioType.Punch, audioSource);
-                    if (playerLogic.killStreak >= playerLogic.streakNeededForRage)
-                    {
-                        audioSource.PlayOneShot(playerLogic.GetSoundEffect(PlayerSoundType.Ragemode));
-                        playerLogic.rageMode = true;
-                        rageParticleSystem.Play();
-                    }
-                }
-            }
-            
-        }
+        audioSource.PlayOneShot(playerLogic.GetSoundEffect(PlayerSoundType.Ragemode));
+        playerLogic.rageMode = true;
+        rageParticleSystem.Play();
+        attackSphere.attackLayers = rageAttackLayers;
     }
+
+    public void RageDeactivated() {
+        attackSphere.attackLayers = normalAttackLayers;
+    }
+
+    //void OnTriggerEnter(Collider other)
+    //{
+    //    if(other.TryGetComponent(out IPunchable ipunch))
+    //    {
+    //        ipunch.Impact(transform.position);
+    //    }
+    //    if (playerLogic.rageMode)
+    //    {
+    //        if (other != this)
+    //        {
+    //            IDamageable damageable = other.GetComponent<IDamageable>();
+    //            if (damageable != null)
+    //            {
+    //                int rnd = UnityEngine.Random.Range(0, 6);
+    //                playerLogic.AddKills(damageable.OnDamage(playerLogic.attacks[attackNumber]+rnd));
+    //            }
+    //        }
+
+    //    }
+    //    else
+    //    {
+    //        if (other.CompareTag("Enemy"))
+    //        {
+    //            IDamageable damageable = other.GetComponent<IDamageable>();
+    //            if (damageable != null)
+    //            {
+    //                int rnd = UnityEngine.Random.Range(0, 6);
+    //                playerLogic.AddKills(damageable.OnDamage(playerLogic.attacks[attackNumber]+rnd));
+    //                SoundManager.Instance.PlayRandomSound(RandomAudioType.Punch, audioSource);
+    //                if (playerLogic.killStreak >= playerLogic.streakNeededForRage)
+    //                {
+    //                    audioSource.PlayOneShot(playerLogic.GetSoundEffect(PlayerSoundType.Ragemode));
+    //                    playerLogic.rageMode = true;
+    //                    RageActivated();
+    //                    rageParticleSystem.Play();
+    //                }
+    //            }
+    //        }
+            
+    //    }
+    //}
 }

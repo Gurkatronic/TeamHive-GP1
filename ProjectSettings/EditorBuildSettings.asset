@@ -8,8 +8,14 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/MainMenu.unity
     guid: c15d2193cd7ad7646b3445f2d7ed9701
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/NoahScene.unity
     guid: 08e7c908874217648b7f710d704414cb
+  - enabled: 1
+    path: Assets/Scenes/Level2Scene.unity
+    guid: fb6157ede3cde3040adf3d84b26ac248
+  - enabled: 0
+    path: Assets/Scenes/LoadingScene.unity
+    guid: a8cd47b9c2d26364c84f812d2c6f5333
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

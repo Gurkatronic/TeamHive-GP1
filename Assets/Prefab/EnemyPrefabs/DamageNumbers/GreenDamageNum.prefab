@@ -140,7 +140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DamageNumbersPro::DamageNumbersPro.DamageNumberMesh
   permanent: 0
   lifetime: 2
-  unscaledTime: 0
+  unscaledTime: 1
   enable3DGame: 1
   faceCameraView: 1
   lookAtCamera: 0

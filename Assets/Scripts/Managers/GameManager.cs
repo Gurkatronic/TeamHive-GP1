@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] ScoreManager scoreManager;
     [SerializeField] RoomEnemySpawner roomEnemySpawner;
     [SerializeField] public UiManager uiManager;
+    [SerializeField] SceneMaster sceneMaster;
     [SerializeField] SessionPackage currentSession;
     [SerializeField] PlayableCharacterScriptableObject[] debugPlayerScripts;
     [SerializeField] PlayerSounds[] debugPlayerSounds;
@@ -112,6 +113,12 @@ public class GameManager : MonoBehaviour
 
     public void RestartPrototype() {
         Application.Quit();
+    }
+
+    [Button("Try load scene")]
+    public void StartNewScene() {
+        roomEnemySpawner.UnloadEnemies();
+        sceneMaster.LoadNewScene();
     }
 
 }
