@@ -2064,14 +2064,14 @@ MonoBehaviour:
   streakNeededForRage: 10
   knockedDown: 0
   rageMode: 0
-  attackCooldown: 0.2
+  attackCooldown: 0.3
   lastAttackTime: 0
   attackDuration: 0.5
   rageAttackCooldown: 0.05
   rageAttackDuration: 0.3
   attackWindow: 0.3
   attacks: 140000000f0000001e000000i
-  knockedDownTime: 10
+  knockedDownTime: 3
   killStreakTime: 0
   killstreakDuration: 5
   time: 0
@@ -2406,7 +2406,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 615639415488007382}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 

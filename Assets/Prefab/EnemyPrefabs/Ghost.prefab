@@ -418,7 +418,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 6016
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
@@ -531,10 +531,10 @@ MonoBehaviour:
   playerSearchRange: 5
   playerLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   trackTarget: {fileID: 0}
   moveAttack: 1
-  attackRange: 2
+  attackRange: 5
   attackSpeed: 1
   attackCooldown: 0.5
   attackDamage: 10

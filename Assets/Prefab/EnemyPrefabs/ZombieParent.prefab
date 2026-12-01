@@ -117,23 +117,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89cb484517341a54c922c240bbb25f61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieEnemy
-  searchMethod: 1
+  searchMethod: 2
   currentState: 5
   spawnTime: 0.5
   audioSource: {fileID: 0}
   maxHealth: 50
   currentHealth: 0
   damageNumberPrefab: {fileID: 7351381318841881662, guid: 2c285baeaf59e5842ac1c0d2bbae531b, type: 3}
-  playerSearchRange: 5
+  playerSearchRange: 50
   playerLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   trackTarget: {fileID: 0}
   moveAttack: 0
   attackRange: 2
   attackSpeed: 1
   attackCooldown: 0.5
-  attackDamage: 1
+  attackDamage: 20
   attackLayers:
     serializedVersion: 2
     m_Bits: 0
