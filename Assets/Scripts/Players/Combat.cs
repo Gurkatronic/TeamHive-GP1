@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +13,8 @@ public class Combat : MonoBehaviour
     [SerializeField] LayerMask normalAttackLayers;
     [SerializeField] LayerMask rageAttackLayers;
     public ParticleSystem rageParticleSystem;
+
+    [SerializeField] MMF_Player hitConnectFlashPlayer;
     private Animator animator;
     int attackNumber = 0;
 
@@ -80,6 +83,7 @@ private void Awake()
                 if (colliders[i].TryGetComponent(out IDamageable idamage)) {
                     int damageRand = Random.Range(0, 6);
                     SoundManager.Instance.PlayRandomSound(RandomAudioType.Punch, audioSource);
+                    hitConnectFlashPlayer.PlayFeedbacks();
                     playerLogic.AddKills(idamage.OnDamage(playerLogic.attacks[attackNumber] + damageRand));
 
                     if (playerLogic.killStreak >= playerLogic.streakNeededForRage)

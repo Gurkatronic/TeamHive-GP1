@@ -1,10 +1,14 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using System.Collections.Generic;
-using System;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.TextCore.Text;
 
 [Serializable]
-public class MenuScreen {
+public class MenuScreen
+{
     public GameObject screen;
     public GameObject buttonFirstSelect;
 }
@@ -13,11 +17,13 @@ public class MainMenuManager : MonoBehaviour
 {
     public static MainMenuManager Instance;
     [Serializable]
-    public class MainMenuNavigationSounds {
+    public class MainMenuNavigationSounds
+    {
         public AudioClip hoverSound;
         public AudioClip clickSound;
     }
-    public enum MenuState {
+    public enum MenuState
+    {
         MainMenu,
         Options,
         CharacterSelect,
@@ -35,42 +41,54 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] CharacterSelectBox[] characterSelectBoxes;
     GameObject lastSelectedObj;
 
-    public void Awake() {
-        if (Instance != null && Instance != this) {
-            Destroy(gameObject);
+
+    public void Awake()
+    {
+        if (Instance != null)
+        {
+            Destroy(this);
             return;
         }
         Instance = this;
 
+
         SwapScreen(MenuState.MainMenu);
     }
-    public void Update() {
+    public void Update()
+    {
         if (lastSelectedObj == null) return;
-        if (lastSelectedObj != eventSystem.currentSelectedGameObject) {
+        if (lastSelectedObj != eventSystem.currentSelectedGameObject)
+        {
             lastSelectedObj = eventSystem.currentSelectedGameObject;
             audioSource.PlayOneShot(navSounds.hoverSound);
         }
 
     }
 
-    public void GoCharacterSelect() {
+    public void GoCharacterSelect()
+    {
         SwapScreen(MenuState.CharacterSelect);
         ControllerDetector.Instance.ChangeState(ControllerDetectorState.CharacterSelect);
         PlayerSlot[] playerSlots = ControllerDetector.Instance.slots;
-        for(int i = 0; i < playerSlots.Length; i++) {
-            if (playerSlots[i].isConnected) {
+        for (int i = 0; i < playerSlots.Length; i++)
+        {
+            if (playerSlots[i].isConnected)
+            {
                 characterSelectBoxes[i].ActivateSelect(i, playerSlots[i].gamepad);
             }
         }
     }
-    public void GoMainMenu() {
+    public void GoMainMenu()
+    {
         SwapScreen(MenuState.MainMenu);
         ControllerDetector.Instance.ChangeState(ControllerDetectorState.Detection);
     }
 
-    public void SwapScreen(MenuState menuState) {
+    public void SwapScreen(MenuState menuState)
+    {
         currentState = menuState;
-        foreach(MenuState state in menuScreens.Keys) {
+        foreach (MenuState state in menuScreens.Keys)
+        {
             menuScreens[state].screen?.SetActive(false);
         }
 
@@ -82,13 +100,15 @@ public class MainMenuManager : MonoBehaviour
 
     }
 
-    public void ConnectPlayerToSelect(PlayerSlot playerSlot) {
+    public void ConnectPlayerToSelect(PlayerSlot playerSlot)
+    {
         characterSelectBoxes[playerSlot.slotIndex].ActivateSelect(playerSlot.slotIndex, playerSlot.gamepad);
     }
 
-    public void DisconnectPlayerToSelect(int index) {
+    public void DisconnectPlayerToSelect(int index)
+    {
         characterSelectBoxes[index].DisconnectPlayer();
     }
 
-
+   
 }

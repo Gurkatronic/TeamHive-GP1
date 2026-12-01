@@ -1,11 +1,13 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 [Serializable]
-public class SessionPackage {
+public class SessionPackage
+{
     public List<PlayerSlot> playerSlots = new();
     public List<PlayableCharacterScriptableObject> activePlayers = new();
+    public List<int> selectedCharacter = new();
 }
 
 
@@ -17,28 +19,44 @@ public class PersistantMemory : MonoBehaviour
     public bool DebugMode = false;
 
 
-    private void Awake() {
-        if(Instance != this) {
-            Instance = this;
+    private void Awake()
+    {
+        if (Instance != null)
+        {
+            Destroy(this);
+            return;
         }
-
-        //DontDestroyOnLoad(this);
+        Instance = this;
+        DontDestroyOnLoad(this);
     }
 
-    public SessionPackage StartSession() {
-        if (DebugMode)
-            return debugPackage;
-        return lastSessionPackage; //need a way to check if the last session package is truly null
+    public SessionPackage StartSession()
+    {
+        return lastSessionPackage;
+        //if (DebugMode)
+        //    return debugPackage;
+        //return lastSessionPackage; //need a way to check if the last session package is truly null
     }
 
     /// <summary>
     /// This should take in the characters that have been chosen in main menu. Should happen on locking in.
     /// </summary>
-    public void SaveControllers(List<PlayerSlot> playerSlots) {
+    public void SaveControllers(List<PlayerSlot> playerSlots)
+    {
         lastSessionPackage.playerSlots = playerSlots;
+        Debug.Log(playerSlots);
     }
 
-    public void CreateSession() {
+    public void SavePlayableCharacter(int playableCharacter)
+    {
+        
+        lastSessionPackage.selectedCharacter.Add(playableCharacter);
+        Debug.Log(playableCharacter);
+        
+    }
+
+    public void CreateSession()
+    {
 
     }
 }

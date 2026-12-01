@@ -1801,6 +1801,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1645042601}
     m_Modifications:
+    - target: {fileID: 857945903024702008, guid: 87573b4a13c059d458eba339161a23af, type: 3}
+      propertyPath: maxTime
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 4067658666024685940, guid: 87573b4a13c059d458eba339161a23af, type: 3}
       propertyPath: m_Name
       value: Clock parent
@@ -25138,6 +25142,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8914461300745094642, guid: fddcbbe1b5aabd94e9e1ef956f7e05ee, type: 3}
   m_PrefabInstance: {fileID: 1019514882}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1022226116
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.3080519
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.6836267
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 270462705382725228, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 615639415488007382, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_Name
+      value: CharacterNumber1
+      objectReference: {fileID: 0}
+    - target: {fileID: 615639415488007382, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136731065214356593, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 34779c70e2221524c934e9265416aaf5, type: 3}
 --- !u!1 &1022321519
 GameObject:
   m_ObjectHideFlags: 0
@@ -39936,6 +40005,7 @@ MonoBehaviour:
   currentSession:
     playerSlots: []
     activePlayers: []
+    selectedCharacter: 
   debugPlayerScripts:
   - {fileID: 11400000, guid: 01617b102cb4a1d4bb9d9b9a7031ac5b, type: 2}
   - {fileID: 11400000, guid: 43c98f7cb20ae374091c0bde6c13a98f, type: 2}
@@ -47382,9 +47452,11 @@ MonoBehaviour:
   debugPackage:
     playerSlots: []
     activePlayers: []
+    selectedCharacter: 
   lastSessionPackage:
     playerSlots: []
     activePlayers: []
+    selectedCharacter: 
   DebugMode: 0
 --- !u!1 &1894684621
 GameObject:
@@ -53635,3 +53707,4 @@ SceneRoots:
   - {fileID: 1939777421}
   - {fileID: 529780379}
   - {fileID: 1441889961}
+  - {fileID: 1022226116}
