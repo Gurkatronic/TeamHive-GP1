@@ -15,10 +15,12 @@ public class Relic : MonoBehaviour, IDamageable
     }
     public static Relic Instance;
 
+    [SerializeField] UiHandDisplay uiHandDisplay;
+
     [SerializeField] RelicSounds sounds;
     [SerializeField] AudioSource audioSource;
     [SerializeField] Rigidbody rb;
-    [SerializeField] int maxHealth = 100;
+    [SerializeField] int maxHealth = 5;
     [SerializeField] int currentHealth;
     [SerializeField] float maxHoldTime = 10f;
     [SerializeField] float holdSpeedMultiplier = 1f;
@@ -77,6 +79,7 @@ public class Relic : MonoBehaviour, IDamageable
     void Initialize()
     {
         currentHealth = maxHealth;
+        uiHandDisplay.InitializeHand(maxHealth);
     }
 
     private void Update()
@@ -173,13 +176,15 @@ public class Relic : MonoBehaviour, IDamageable
 
     public int OnDamage(int damage)
     {
+        damage = 1;
         if (damageProtectActive)
             return 0;
 
         TriggerPush();
+        uiHandDisplay.TakeDamage();
         currentHealth -= damage;
         damageProtectActive = true;
-        if (currentHealth < 0) {
+        if (currentHealth <= 0) {
             Debug.Log("Relic is destroyed");
             audioSource.PlayOneShot(sounds.relicDeath);
             GameManager.Instance.GameLost();

@@ -30,10 +30,25 @@ AudioMixerGroupController:
   m_Effects:
   - {fileID: -7527671071280507889}
   - {fileID: -4557216960560473872}
+  - {fileID: 8338489243136590352}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-6878502544990115739
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 9325409d309b82f4899c2e34148c2e36
+  m_EffectName: Send
+  m_MixLevel: bb263f37195a48946b88e1981d2dc2aa
+  m_Parameters: []
+  m_SendTarget: {fileID: 8338489243136590352}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-4644407840858224770
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -70,34 +85,6 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
---- !u!244 &-655835624438855532
-AudioMixerEffectController:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_EffectID: d6f480ceee694d7489569dca5b8f0b05
-  m_EffectName: Duck Volume
-  m_MixLevel: 4d9b0bcf7a03d914fafdb61316d6adab
-  m_Parameters:
-  - m_ParameterName: Threshold
-    m_GUID: 1369d4350b25dea44a06265d758a523c
-  - m_ParameterName: Ratio
-    m_GUID: 56dfdd6f20afd9e42afbc8c38ce138c8
-  - m_ParameterName: Attack Time
-    m_GUID: b457e8d04c68cc9438d00c0a4d14dbf6
-  - m_ParameterName: Release Time
-    m_GUID: 03ed55babef387148b3077f3bc2a8450
-  - m_ParameterName: Make-up Gain
-    m_GUID: 80d8c9bbcd292994b9de006a4afb8621
-  - m_ParameterName: Knee
-    m_GUID: b16bd4c83746e6148a039e37ea0030fd
-  - m_ParameterName: Sidechain Mix
-    m_GUID: 0e65f0e7806ba754599fc524c4476241
-  m_SendTarget: {fileID: 0}
-  m_EnableWetMix: 0
-  m_Bypass: 0
 --- !u!243 &-288496721301873985
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -113,7 +100,8 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -4644407840858224770}
-  - {fileID: -655835624438855532}
+  - {fileID: -6878502544990115739}
+  - {fileID: 1896741288604848381}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
@@ -159,6 +147,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 24400004}
+  - {fileID: 6466468536139554750}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
@@ -186,5 +175,90 @@ AudioMixerSnapshotController:
   m_Name: Snapshot
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 20a999707556e1a459e6b19041ccefc8
-  m_FloatValues: {}
+  m_FloatValues:
+    88d185803ddc43142b8d9e7bfb1f37bb: 120
+    0f9a81227528ded44a057edcc60ecb3d: 10
+    6400d7d372da2744cbce2b455bd7a86d: -8
+    51d0f034785774241a69df374fd0de29: 0.5
+    3ad1c854e919b3e46b35df3ecedda07c: 0.03
+    9d08cb15ce4151843b424682eb72f073: -14
+    2702eaf62187c294b928a7ac4ad863fe: -3
+    620c9c079a9890440aa743d290c91346: 100
+    bb263f37195a48946b88e1981d2dc2aa: 0
+    c251edf97ccc329459c3b8fbec61ad1a: -15
+    a4d8db9a60e9b7b48bb9b255c0bfb66f: 3
+    2361c5fbcad628246ade2a0603023dbe: 0
+    fe4d720d8268a6f4ba5538d00894750c: 10
   m_TransitionOverrides: {}
+--- !u!244 &1896741288604848381
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: a11ecf9ff22701c4796ad2d36c413453
+  m_EffectName: Compressor
+  m_MixLevel: 4c5bea2605008874490af2170a460eb6
+  m_Parameters:
+  - m_ParameterName: Threshold
+    m_GUID: 9d08cb15ce4151843b424682eb72f073
+  - m_ParameterName: Attack
+    m_GUID: fe4d720d8268a6f4ba5538d00894750c
+  - m_ParameterName: Release
+    m_GUID: 88d185803ddc43142b8d9e7bfb1f37bb
+  - m_ParameterName: Make up gain
+    m_GUID: 2361c5fbcad628246ade2a0603023dbe
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &6466468536139554750
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: febe78e7764a9b443b404f2e26bcb400
+  m_EffectName: Compressor
+  m_MixLevel: 441ddcf50aa4c814b87c521a7b9608b3
+  m_Parameters:
+  - m_ParameterName: Threshold
+    m_GUID: 2702eaf62187c294b928a7ac4ad863fe
+  - m_ParameterName: Attack
+    m_GUID: 0f9a81227528ded44a057edcc60ecb3d
+  - m_ParameterName: Release
+    m_GUID: 620c9c079a9890440aa743d290c91346
+  - m_ParameterName: Make up gain
+    m_GUID: 84de1f24bfc6dbb469a9a7441ca1c524
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &8338489243136590352
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: bfdbae3e75ddc5f499c93e005210f0f3
+  m_EffectName: Duck Volume
+  m_MixLevel: db132c2711bcb4f4bac5a6874a75aeb5
+  m_Parameters:
+  - m_ParameterName: Threshold
+    m_GUID: c251edf97ccc329459c3b8fbec61ad1a
+  - m_ParameterName: Ratio
+    m_GUID: a4d8db9a60e9b7b48bb9b255c0bfb66f
+  - m_ParameterName: Attack Time
+    m_GUID: 3ad1c854e919b3e46b35df3ecedda07c
+  - m_ParameterName: Release Time
+    m_GUID: 51d0f034785774241a69df374fd0de29
+  - m_ParameterName: Make-up Gain
+    m_GUID: bc89e793061f4664391354cfc11b4847
+  - m_ParameterName: Knee
+    m_GUID: 5bd7eca59a3eaf14da9fa44e50ab406a
+  - m_ParameterName: Sidechain Mix
+    m_GUID: 3fa8c04af20fcfa4e9becc28a465b8e4
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0

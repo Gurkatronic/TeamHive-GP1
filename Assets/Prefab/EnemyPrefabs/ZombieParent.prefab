@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 3814999054007723190}
   - component: {fileID: 8389665356840711580}
   - component: {fileID: 6690835872238206084}
+  - component: {fileID: 1050395974881477738}
   m_Layer: 10
   m_Name: ZombieParent
   m_TagString: Enemy
@@ -130,13 +131,13 @@ MonoBehaviour:
     m_Bits: 256
   trackTarget: {fileID: 0}
   moveAttack: 0
-  attackRange: 2
-  attackSpeed: 1
+  attackRange: 5
+  attackSpeed: 0.5
   attackCooldown: 0.5
   attackDamage: 20
   attackLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4864
   rb: {fileID: 0}
   moveSpeed: 5
   stunTime: 1
@@ -172,10 +173,10 @@ AudioSource:
   m_GameObject: {fileID: 8984230493306556122}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -288496721301873985, guid: dd8ab788650d05c409e02ca8670c114c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -220,7 +221,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -778,6 +779,198 @@ MonoBehaviour:
         MoveToScaleMax: {x: 2, y: 2, z: 2}
         BumpScaleMin: {x: 20, y: 20, z: 20}
         BumpScaleMax: {x: 30, y: 30, z: 30}
+--- !u!114 &1050395974881477738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8984230493306556122}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b94c6620220f85d419771607570fbc5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboObject
+  rb: {fileID: 0}
+  col: {fileID: 0}
+  audioSource: {fileID: 0}
+  maxPunch: 3
+  comboWindow: 1
+  shakeDuration: 0.25
+  shakeIntensity: 0.15
+  shakeBounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 19.726555
+      outSlope: 19.726555
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.08891815
+      value: 2.7540488
+      inSlope: 4.542775
+      outSlope: 4.542775
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.28396156
+      value: 0.678591
+      inSlope: -2.3112223
+      outSlope: -2.3112223
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.45968577
+      value: 1.7361977
+      inSlope: 1.408186
+      outSlope: 1.408186
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.79505736
+      value: 0.6622749
+      inSlope: -0.7771437
+      outSlope: -0.7771437
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1.6479006
+      outSlope: 1.6479006
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceHeight: 0.5
+  shakeExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  flyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.32365417
+      inSlope: 1.2539946
+      outSlope: 1.2539946
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.28443992
+      value: 0.6803403
+      inSlope: -1.7732192
+      outSlope: -1.7732192
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.100718655
+      outWeight: 0.048640847
+    - serializedVersion: 3
+      time: 0.69357383
+      value: 0.91266274
+      inSlope: 1.4041191
+      outSlope: 1.4041191
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.19292127
+    - serializedVersion: 3
+      time: 0.81359875
+      value: 0.3119897
+      inSlope: -7.913855
+      outSlope: -7.913855
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.15946394
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1.6737533
+      outSlope: -1.6737533
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  flyUpCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.16664305
+      value: 0.8995417
+      inSlope: -0.13670765
+      outSlope: -0.13670765
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.0014648
+      value: -0.0071411133
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  forcePower: 25
+  forcePowerUp: 35
+  droppedForceMultiplier: 0.35
+  upwardLift: 0.5
+  spinForce: 10
+  testPunch:
+    m_Name: Test Punch
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 4d223068-d81c-4b8b-9c1b-0ac29e6021e9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  resetObject:
+    m_Name: Reset Object
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 69d561d6-9144-4317-9707-b4eb69fb1b96
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1001 &367402495215043094
 PrefabInstance:
   m_ObjectHideFlags: 0

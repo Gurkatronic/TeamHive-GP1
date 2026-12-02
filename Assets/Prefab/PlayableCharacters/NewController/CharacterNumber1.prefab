@@ -1366,7 +1366,7 @@ VFXRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7289823411316101936}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -2066,6 +2066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerSounds:
     soundDict: []
+  meshRender: {fileID: 6744778326960372738}
   playerIndex: 0
   health: 100
   damage: 10
@@ -2080,7 +2081,7 @@ MonoBehaviour:
   rageAttackDuration: 0.3
   attackWindow: 0.3
   attacks: 140000000f0000001e000000i
-  knockedDownTime: 3
+  knockedDownTime: 2
   killStreakTime: 0
   killstreakDuration: 5
   time: 0
@@ -2094,6 +2095,8 @@ MonoBehaviour:
   stunTimeLeft: 0
   throwChargeStartTime: 0
   scoreLossOnDeath: 1000
+  InvunTime: 2
+  invunActive: 0
 --- !u!82 &2619047880096278009
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2103,7 +2106,7 @@ AudioSource:
   m_GameObject: {fileID: 615639415488007382}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -288496721301873985, guid: dd8ab788650d05c409e02ca8670c114c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

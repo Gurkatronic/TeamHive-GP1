@@ -18,6 +18,8 @@ public class Combat : MonoBehaviour
     private Animator animator;
     int attackNumber = 0;
 
+    float animationDelayAttackTime = 0.2f;
+
 
 private void Awake()
     {
@@ -55,7 +57,8 @@ private void Awake()
 
                 //attackNumber++;
                 animator.SetTrigger("Attack");
-                Attack();
+                Invoke(nameof(Attack), animationDelayAttackTime);
+                
                 SoundManager.Instance.PlayRandomSound(RandomAudioType.Whiff, audioSource);
             }
         }

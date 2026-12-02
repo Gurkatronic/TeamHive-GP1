@@ -425,6 +425,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player1
       objectReference: {fileID: 0}
+    - target: {fileID: 5845619688254955292, guid: 43557f51ece831243abcb79cda11c1cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6508827971489826214, guid: 43557f51ece831243abcb79cda11c1cb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.654638
@@ -470,6 +474,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 43557f51ece831243abcb79cda11c1cb, type: 3}
+--- !u!1001 &394086031
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2006586201757708355, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_Name
+      value: Relic
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.614932
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.7408361
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6688886833619961281, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dda9f062bc77af344a8a50118b8d333b, type: 3}
 --- !u!1001 &825373774
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -696,7 +757,7 @@ MonoBehaviour:
   upwardLift: 1.5
   spinForce: 10
   testPunch:
-    m_Name: 
+    m_Name: Test Punch
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 33d5baab-315d-4f48-b26e-e4383f0e3dab
@@ -706,7 +767,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   resetObject:
-    m_Name: 
+    m_Name: Reset Object
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 9c7361f3-c003-407a-861b-3f35de898586
@@ -832,6 +893,7 @@ MonoBehaviour:
     audioClips: []
   - name: GhostHittingSomeone
     audioClips: []
+  bgSoundSource: {fileID: 0}
 --- !u!4 &858384263
 Transform:
   m_ObjectHideFlags: 0
@@ -3266,7 +3328,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1476685395}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1626e14644b366c48a4e8c31e4524ce3, type: 3}
   m_Name: 
@@ -3280,7 +3342,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1476685395}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 621567455fd1c4ceb811cc8a00b6a1a5, type: 3}
   m_Name: 
@@ -3346,7 +3408,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 4beb94faea934ac4c9947898e95d80f4, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -3769,7 +3831,7 @@ AudioSource:
   m_GameObject: {fileID: 1873966449}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -288496721301873985, guid: dd8ab788650d05c409e02ca8670c114c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -4135,3 +4197,4 @@ SceneRoots:
   - {fileID: 858384263}
   - {fileID: 1854668529}
   - {fileID: 173385687}
+  - {fileID: 394086031}

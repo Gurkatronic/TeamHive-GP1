@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: b9c57c0acf7897949a5182a3cd085e5d, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -2113,9 +2113,11 @@ MonoBehaviour:
   debugPackage:
     playerSlots: []
     activePlayers: []
+    selectedCharacter: 
   lastSessionPackage:
     playerSlots: []
     activePlayers: []
+    selectedCharacter: 
   DebugMode: 0
 --- !u!4 &190081647
 Transform:
@@ -6697,7 +6699,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &646666654
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17593,9 +17595,11 @@ MonoBehaviour:
   playerInputManager: {fileID: 0}
   roomEnemySpawner: {fileID: 0}
   uiManager: {fileID: 1351938818}
+  sceneMaster: {fileID: 0}
   currentSession:
     playerSlots: []
     activePlayers: []
+    selectedCharacter: 
   debugPlayerScripts:
   - {fileID: 11400000, guid: 01617b102cb4a1d4bb9d9b9a7031ac5b, type: 2}
   - {fileID: 11400000, guid: 660ab6916a01c934e83dde0dec99e6f6, type: 2}

@@ -1,10 +1,12 @@
 using NaughtyAttributes;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerLogic : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerSounds playerSounds;
+    [SerializeField] SkinnedMeshRenderer meshRender;
     private AudioSource audioSource;
     public int playerIndex;
     public int health = 100;
@@ -35,12 +37,27 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     public float throwChargeStartTime;
     private float throwCharge;
     [SerializeField] int scoreLossOnDeath = 1000;
+    [SerializeField] float InvunTime = 2;
+    [SerializeField] bool invunActive = false;
+    ActionTimer knockDownTimer;
+    ActionTimer InvunTimer;
     private Combat combat;
+
+    private Animator animator;
 
     private void Awake()
     {
         combat = GetComponent<Combat>();
         audioSource = GetComponent<AudioSource>();
+        animator = GetComponentInChildren<Animator>();
+        knockDownTimer = new(knockedDownTime);
+        InvunTimer = new(InvunTime);
+    }
+
+    public void SetOutlineMaterial(Material mat) {
+        Material[] tempMats = meshRender.materials;
+        tempMats[1] = mat;
+        meshRender.SetMaterials(tempMats.ToList());
     }
 
     private void Update()
@@ -66,11 +83,14 @@ public class PlayerLogic : MonoBehaviour, IDamageable
         }
         if (knockedDown)
         {
-            knockedDownTime -= Time.deltaTime;
-            if (knockedDownTime <= 0f)
-            {
+            if(knockDownTimer.UpdateTimer()) {
                 Revive();
             }
+        }
+
+        if(invunActive) { //Could add a flash here so its visible
+            if (InvunTimer.UpdateTimer())
+                invunActive = false;
         }
 
     }
@@ -107,7 +127,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
 
     public int OnDamage(int damage)
     {
-        if (knockedDown) return 0;
+        if (knockedDown && invunActive) return 0;
 
         Debug.Log("player took damage: " + damage);
         health -= damage;
@@ -135,6 +155,8 @@ public class PlayerLogic : MonoBehaviour, IDamageable
             stunned = false;
         }
         knockedDown = true;
+        animator.SetBool("Dead", knockedDown);
+        invunActive = true;
         audioSource.PlayOneShot(GetSoundEffect(PlayerSoundType.Dead));
         if (rageMode) RageEnded();
         knockedDownTime = time;
@@ -145,6 +167,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     public void Revive()
     {
         knockedDown = false;
+        animator.SetBool("Dead", knockedDown);
         health = 100;
         killStreak = 0;
         UiManager.Instance.ChangeHealth(playerIndex, 1f);

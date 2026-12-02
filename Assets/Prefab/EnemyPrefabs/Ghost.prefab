@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3786249162006347050}
@@ -546,6 +546,7 @@ MonoBehaviour:
   stunTime: 1
   feelPlayer: {fileID: 124784346500634075}
   animator: {fileID: 7767789708067276197}
+  attackAnimationDelay: 0.5
   comboScript: {fileID: 0}
   attackSphere: {fileID: 0}
 --- !u!114 &5412361749903383322
@@ -574,10 +575,10 @@ AudioSource:
   m_GameObject: {fileID: 4593853185200908176}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -288496721301873985, guid: dd8ab788650d05c409e02ca8670c114c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0

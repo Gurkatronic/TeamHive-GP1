@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] SessionPackage currentSession;
     [SerializeField] PlayableCharacterScriptableObject[] debugPlayerScripts;
     [SerializeField] PlayerSounds[] debugPlayerSounds;
+    [SerializeField] Material[] outlineColors;
     int currentPlayerCount;
     public bool debugmode = false;
 
@@ -75,6 +76,7 @@ public class GameManager : MonoBehaviour
             PlayerLogic pLogic = player.GetComponent<PlayerLogic>();
             if (debugPlayerSounds[i] != null) {
                 pLogic.SendAudioClips(debugPlayerSounds[i]);
+                pLogic.SetOutlineMaterial(outlineColors[i]);
             }
             else {
                 Debug.Log("Debug player scripts player sound is empty");
@@ -102,13 +104,13 @@ public class GameManager : MonoBehaviour
     public void GameLost() {
         uiManager.GameOverShow();
         SoundManager.Instance.StopMusic();
-        Time.timeScale = 0;
+        //Time.timeScale = 0;
     }
 
     public void GameWon() {
         uiManager.GameWonShow();
         SoundManager.Instance.StopMusic();
-        Time.timeScale = 0;
+        //Time.timeScale = 0;
     }
 
     public void RestartPrototype() {

@@ -1,15 +1,27 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [Serializable]
 public class SessionPackage
 {
     public List<PlayerSlot> playerSlots = new();
     public List<PlayableCharacterScriptableObject> activePlayers = new();
-    public List<int> selectedCharacter = new();
+    public List<CharacterSelection> selectedCharacters = new();
 }
+[Serializable]
+public class CharacterSelection
+{
+    public int slotIndex;
+    public int playableCharacter;
 
+    public CharacterSelection(int slotIndex, int playableCharacter)
+    {
+        this.slotIndex = slotIndex;
+        this.playableCharacter = playableCharacter;
+    }
+}
 
 public class PersistantMemory : MonoBehaviour
 {
@@ -47,12 +59,22 @@ public class PersistantMemory : MonoBehaviour
         Debug.Log(playerSlots);
     }
 
-    public void SavePlayableCharacter(int playableCharacter)
+    public void SavePlayableCharacter(int playableCharacter, int slotIndex)
     {
-        
-        lastSessionPackage.selectedCharacter.Add(playableCharacter);
-        Debug.Log(playableCharacter);
-        
+
+        lastSessionPackage.selectedCharacters.RemoveAll(
+            selection => selection.slotIndex == slotIndex
+        );
+
+        lastSessionPackage.selectedCharacters.Add(
+            new CharacterSelection(slotIndex, playableCharacter)
+        );
+    }
+    public int GetSelectedCharacter(int slotIndex)
+    {
+        CharacterSelection selection = lastSessionPackage.selectedCharacters.Find(x => x.slotIndex == slotIndex);
+
+        return selection != null ? selection.playableCharacter : -1;
     }
 
     public void CreateSession()

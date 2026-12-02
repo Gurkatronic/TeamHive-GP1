@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.TextCore.Text;
-using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class CharacterSelectBox : MonoBehaviour
 {
@@ -25,7 +23,7 @@ public class CharacterSelectBox : MonoBehaviour
 
         foreach (var characters in playableCharactersPrefab)
         {
-            GameObject character = Instantiate(characters, characterDisplayPoint.position, Quaternion.identity); 
+            GameObject character = Instantiate(characters, characterDisplayPoint.position, Quaternion.identity);
             SetLayerAllChildren(character, 11);
             character.SetActive(false);
             character.transform.SetParent(characterDisplayPoint);
@@ -96,12 +94,13 @@ public class CharacterSelectBox : MonoBehaviour
         {
             Destroy(characters);
         }
+
     }
 
     private void Update()
     {
-        if (!connectedPlayer || gamepad == null) return;
 
+        if (!connectedPlayer || gamepad == null) return;
         if (gamepad.buttonEast.wasPressedThisFrame)
         {
             if (lockedIn)
@@ -111,7 +110,7 @@ public class CharacterSelectBox : MonoBehaviour
                 ControllerDetector.Instance.PlayerDisconnect(slotIndex);
             }
         }
-
+        if (!connectedPlayer || gamepad == null) return;
         if (gamepad.buttonSouth.wasPressedThisFrame)
         {
             if (lockedIn)
@@ -127,7 +126,7 @@ public class CharacterSelectBox : MonoBehaviour
     {
         lockedIn = true;
         lockedInScreen.SetActive(true);
-        PersistantMemory.Instance.SavePlayableCharacter(characterIndex);
+        PersistantMemory.Instance.SavePlayableCharacter(characterIndex, slotIndex);
         Debug.Log("locked in");
     }
 

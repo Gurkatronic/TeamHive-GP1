@@ -74,13 +74,13 @@ MonoBehaviour:
     m_Value: 1
   useBarrelDistortion:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   distortionStrength:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 0.06
   distortionSmoothing:
     m_OverrideState: 1
-    m_Value: 0.0243
+    m_Value: 0.0134
   colorRampMode:
     m_OverrideState: 0
     m_Value: 6
@@ -104,7 +104,7 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: {r: 2.1411633, g: 2.354735, b: 2.670157, a: 1}
   backgroundColor:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: {r: 0, g: 0, b: 0, a: 1}
   scaleParameters:
     m_OverrideState: 1
@@ -134,50 +134,50 @@ MonoBehaviour:
     m_Value: 10
   scrollSpeed:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 10
   pixelSize:
     m_OverrideState: 1
     m_Value: 2
   randomWear:
-    m_OverrideState: 0
-    m_Value: 5
+    m_OverrideState: 1
+    m_Value: 2
   aberrationStrength:
     m_OverrideState: 1
     m_Value: 3
   useTracking:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 1
   trackingTexture:
     m_OverrideState: 0
-    m_Value: {fileID: 0}
+    m_Value: {fileID: 2800000, guid: de56b5ab77dcaef40b35bed270f686eb, type: 3}
     dimension: 1
   trackingSize:
     m_OverrideState: 0
-    m_Value: 1
+    m_Value: 2
   trackingStrength:
     m_OverrideState: 0
-    m_Value: 0.1
+    m_Value: 0
   trackingSpeed:
     m_OverrideState: 0
     m_Value: 0.1
   trackingJitter:
     m_OverrideState: 0
-    m_Value: 0.01
+    m_Value: 0.1
   trackingColorDamage:
     m_OverrideState: 0
-    m_Value: 0.05
+    m_Value: 0
   trackingLinesThreshold:
     m_OverrideState: 0
-    m_Value: 0.9
+    m_Value: 0
   trackingLinesColor:
     m_OverrideState: 0
-    m_Value: {r: 1, g: 1, b: 1, a: 0.5}
+    m_Value: {r: 0, g: 0, b: 0, a: 1}
   brightness:
     m_OverrideState: 0
     m_Value: 1
   contrast:
     m_OverrideState: 0
-    m_Value: 1
+    m_Value: 1.12
   enableInterlacing:
     m_OverrideState: 1
     m_Value: 0

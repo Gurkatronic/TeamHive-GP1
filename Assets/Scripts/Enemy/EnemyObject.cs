@@ -64,6 +64,8 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable, IPunchable {
     //Actions
     public Action<EnemyObject> enemyDead;
 
+    [SerializeField] float attackAnimationDelay = 0.5f;
+
 
 
 
@@ -184,7 +186,7 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable, IPunchable {
         bool targetInRange = IsTargetInRange();
         if(moveAttack && targetInRange) {
             if(attackTimer.UpdateTimer()) {
-                EnemyAttack();
+                Invoke(nameof(EnemyAttack), attackAnimationDelay);
             }
         }
         else if(targetInRange) {

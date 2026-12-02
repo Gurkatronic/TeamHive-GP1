@@ -599,6 +599,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bf628e98e7444244acb219f35930db1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Relic
+  uiHandDisplay: {fileID: 0}
   sounds:
     pickSound: {fileID: 8300000, guid: fb394cf9d804b6e4b9a51a54635226ea, type: 3}
     dropSound: {fileID: 8300000, guid: c6c6a40e3a9ae8644af551ad45367806, type: 3}
@@ -608,7 +609,7 @@ MonoBehaviour:
     relicWhispers: {fileID: 8300000, guid: b6119afb965976949bc9d1c11272d73c, type: 3}
   audioSource: {fileID: 6115395994745557079}
   rb: {fileID: 7988836726494665308}
-  maxHealth: 100
+  maxHealth: 5
   currentHealth: 0
   maxHoldTime: 10
   holdSpeedMultiplier: 1

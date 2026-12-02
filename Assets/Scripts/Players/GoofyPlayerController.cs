@@ -114,6 +114,7 @@ public class GoofyPlayerController : MonoBehaviour {
 
     public void OnStop(InputAction.CallbackContext context) {
         isMoving = false;
+        moveInput = Vector2.zero;
     }
 
     public void OnJump(InputAction.CallbackContext context) {

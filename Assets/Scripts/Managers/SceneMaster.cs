@@ -1,4 +1,5 @@
 using MoreMountains.Feedbacks;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class SceneMaster : MonoBehaviour
@@ -14,6 +15,7 @@ public class SceneMaster : MonoBehaviour
         loadSceneComponent.LoadingSceneName = sceneName;
     }
 
+    [Button("load Scene")]
     public void LoadNewScene() {
         feelScenePlayer.PlayFeedbacksTopToBottom();
     }
