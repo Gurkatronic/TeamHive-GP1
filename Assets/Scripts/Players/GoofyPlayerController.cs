@@ -37,7 +37,7 @@ public class GoofyPlayerController : MonoBehaviour {
     private PlayerLogic playerLogic;
 
     private Rigidbody rb;
-    private Transform cameraTransform;
+    [SerializeField] private Transform cameraTransform;
 
     private Vector2 moveInput;
     private Vector3 goalVelocity;
@@ -81,9 +81,12 @@ public class GoofyPlayerController : MonoBehaviour {
         }
 
 
-        if (Camera.main != null) {
-            cameraTransform = Camera.main.transform;
-        }
+
+        cameraTransform = Camera.main.transform;
+    }
+
+    private void OnEnable() {
+        cameraTransform = Camera.main.transform;
     }
 
     private void OnDisable() {

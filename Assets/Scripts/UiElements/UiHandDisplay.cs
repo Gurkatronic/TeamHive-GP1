@@ -31,6 +31,8 @@ public class UiHandDisplay : MonoBehaviour
         currentImage++;
         feelPlayer.PlayFeedbacks();
         for (int i = 0; i < handImage.Length; i++) { //Set it to the start image
+            if (currentImage >= handSprites.Length)
+                break;
             handImage[i].sprite = handSprites[currentImage];
         }
     }

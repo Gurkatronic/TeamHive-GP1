@@ -13,10 +13,12 @@ public class SceneMaster : MonoBehaviour
     }
     public void ChangeDestination(string sceneName) {
         loadSceneComponent.LoadingSceneName = sceneName;
+
     }
 
     [Button("load Scene")]
     public void LoadNewScene() {
+        feelScenePlayer.Initialization();
         feelScenePlayer.PlayFeedbacksTopToBottom();
     }
 }

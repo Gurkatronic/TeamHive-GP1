@@ -147,36 +147,48 @@ public abstract class EnemyObject : MonoBehaviour, IDamageable, IPunchable {
         switch(searchMethod) {
             case EnemySearchMethod.OnlyRelic:
                 trackTarget = Relic.Instance.transform;
+
                 break;
+
             case EnemySearchMethod.ClosePlayerOrRelic: //search for player, if it fails track the relic
-                if (!FindPlayer()) {
+                if (!FindPlayer()) 
                     trackTarget = Relic.Instance.transform;
-                    currentState = EnemyState.Moving;
-                }
+
                 break;
+
             case EnemySearchMethod.OnlyPlayer:
                 if(!FindPlayer()) {
                     Debug.Log("could not find player");
-                }
-                else {
-                    currentState = EnemyState.Moving;
+                    return;
                 }
                 break;
         }
-        
+
+        currentState = EnemyState.Moving;
+
     }
 
     bool FindPlayer() {
         Collider[] colliders = Physics.OverlapSphere(transform.position, playerSearchRange, playerLayer);
+        float lowestRange = Mathf.Infinity;
+        bool targetFound = false;
 
         for(int i = 0; i < colliders.Length; i++) {
             if (colliders[i].CompareTag("Player")) { //kan skicka denna, kan göra en range check för att se vilken som är närmast.
-                trackTarget = colliders[i].gameObject.transform;
-                return true;
+                Transform playerTrans = colliders[i].gameObject.transform;
+                
+                float rangeToPlayer = Vector3.Distance(transform.position, playerTrans.position);
+
+                if (rangeToPlayer < lowestRange) {
+                    lowestRange = rangeToPlayer;
+                    trackTarget = playerTrans;
+                    targetFound = true;
+                }
+
             }
         }
 
-        return false;
+        return targetFound;
     }
 
     /// <summary>

@@ -2081,7 +2081,7 @@ MonoBehaviour:
   rageAttackDuration: 0.3
   attackWindow: 0.3
   attacks: 140000000f0000001e000000i
-  knockedDownTime: 2
+  knockedDownTime: 5
   killStreakTime: 0
   killstreakDuration: 5
   time: 0
@@ -2275,6 +2275,7 @@ MonoBehaviour:
   lowJumpGravityMultiplier: 3
   coyoteTime: 0.15
   jumpBufferTime: 0.15
+  cameraTransform: {fileID: 0}
   isMoving: 0
   animationControl: {fileID: 0}
 --- !u!114 &3530172452849359630
