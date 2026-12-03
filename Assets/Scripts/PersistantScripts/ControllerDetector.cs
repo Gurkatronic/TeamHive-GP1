@@ -207,4 +207,23 @@ public class ControllerDetector : MonoBehaviour
         rumble.StartRumble(RumbleLevel.High, testRumble, gamepad);
     }
 
+    /// <summary>
+    /// send player index and rumble accordingly
+    /// </summary>
+    /// <param name="playerIndex">player id</param>
+    /// <param name="rumbleType">the type of rumble</param>
+    public void RumbleController(int playerIndex, RumbleType rumbleType) {
+        if (playerIndex >= slots.Length)
+            return;
+
+        Gamepad gamepad = slots[playerIndex].gamepad;
+        if (gamepad == null)
+            return;
+
+        if (slots[playerIndex].rumbleRoutine != null)
+            StopCoroutine(slots[playerIndex].rumbleRoutine);
+
+        slots[playerIndex].rumbleRoutine = rumble.StartRumble(RumbleLevel.Medium, rumbleType, gamepad);
+    }
+
 }

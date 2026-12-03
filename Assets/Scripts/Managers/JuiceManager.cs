@@ -17,5 +17,12 @@ public class JuiceManager : MonoBehaviour
 
     public void RelicTakingDamage() {
         relicDamagePlayer.PlayFeedbacks();
+        ShakeAllControllers();
+    }
+
+    public void ShakeAllControllers() {
+        for(int i = 0; i < 4; i++) {
+            ControllerDetector.Instance.RumbleController(i, RumbleType.Strange);
+        }
     }
 }

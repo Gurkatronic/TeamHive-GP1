@@ -134,7 +134,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
 
         Debug.Log("player took damage: " + damage);
         feelGetHitPlayer.PlayFeedbacks();
-        ControllerDetector.Instance.TestRumble();
+        ControllerDetector.Instance.RumbleController(playerIndex, RumbleType.Shock);
         health -= damage;
         float healthPercentage = (float)health / 100f;
         UiManager.Instance.ChangeHealth(playerIndex, healthPercentage);
@@ -163,6 +163,8 @@ public class PlayerLogic : MonoBehaviour, IDamageable
         animator.SetBool("Dead", knockedDown);
         invunActive = true;
         audioSource.PlayOneShot(GetSoundEffect(PlayerSoundType.Dead));
+        
+
         if (rageMode) RageEnded();
         knockedDownTime = time;
         // animation switch to knocked down state
@@ -173,6 +175,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     {
         knockedDown = false;
         animator.SetBool("Dead", knockedDown);
+        ControllerDetector.Instance.RumbleController(playerIndex, RumbleType.Nudge);
         health = 100;
         killStreak = 0;
         UiManager.Instance.ChangeHealth(playerIndex, 1f);
