@@ -634,6 +634,7 @@ MonoBehaviour:
   feelPlayerHit: {fileID: 6035758537210072278}
   feelPlayerPickedUp: {fileID: 3779388517506341744}
   feelPlayerGlow: {fileID: 7568776279309015216}
+  feelRelicOnGround: {fileID: 3779388517506341744}
   lowBeepDuration: 0.1
   highBeepDuration: 1
 --- !u!54 &7988836726494665308

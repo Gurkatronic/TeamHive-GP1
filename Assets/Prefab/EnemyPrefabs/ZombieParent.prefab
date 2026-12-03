@@ -101,8 +101,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de89c9c72ad1cdb42bc84b650e2d893e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackSphere
-  radius: 3
-  sphereOffset: {x: 0, y: 0, z: 0}
   attackLayers:
     serializedVersion: 2
     m_Bits: 4864
@@ -143,6 +141,7 @@ MonoBehaviour:
   stunTime: 1
   feelPlayer: {fileID: 6690835872238206084}
   animator: {fileID: 4445129596244958358}
+  attackAnimationDelay: 0.5
 --- !u!65 &3814999054007723190
 BoxCollider:
   m_ObjectHideFlags: 0

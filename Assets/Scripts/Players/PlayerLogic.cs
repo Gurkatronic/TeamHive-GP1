@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using NaughtyAttributes;
 using System.Linq;
 using UnityEngine;
@@ -38,6 +39,8 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     private float throwCharge;
     [SerializeField] int scoreLossOnDeath = 1000;
     [SerializeField] float InvunTime = 2;
+
+    [SerializeField] MMF_Player feelGetHitPlayer;
     [SerializeField] bool invunActive = false;
     ActionTimer knockDownTimer;
     ActionTimer InvunTimer;
@@ -130,6 +133,8 @@ public class PlayerLogic : MonoBehaviour, IDamageable
         if (knockedDown && invunActive) return 0;
 
         Debug.Log("player took damage: " + damage);
+        feelGetHitPlayer.PlayFeedbacks();
+        ControllerDetector.Instance.TestRumble();
         health -= damage;
         float healthPercentage = (float)health / 100f;
         UiManager.Instance.ChangeHealth(playerIndex, healthPercentage);

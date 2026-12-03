@@ -56,6 +56,7 @@ public class Relic : MonoBehaviour, IDamageable
     [SerializeField] MMF_Player feelPlayerHit;
     [SerializeField] MMF_Player feelPlayerPickedUp;
     [SerializeField] MMF_Player feelPlayerGlow;
+    [SerializeField] MMF_Player feelRelicOnGround;
     [SerializeField] float lowBeepDuration = 0.1f;
     [SerializeField] float highBeepDuration = 1f;
     MMF_Light glowLight;
@@ -127,6 +128,8 @@ public class Relic : MonoBehaviour, IDamageable
         }
 
         rb.useGravity = !holder;
+
+        //if (!holder) feelRelicOnGround.PlayFeedbacks();
     }
 
     private void LateUpdate()

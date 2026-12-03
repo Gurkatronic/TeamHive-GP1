@@ -286,7 +286,7 @@ public class GoofyPlayerController : MonoBehaviour, IPunchable {
         Vector3 rotatePower = new Vector3(30, 10, 10);
 
         rb.AddTorque(rotatePower * force, ForceMode.Impulse);
-        rb.AddForce(forceDir * force, ForceMode.Impulse);
+        rb.AddForce(forceDir * (force*20), ForceMode.Impulse);
 
     }
 }
