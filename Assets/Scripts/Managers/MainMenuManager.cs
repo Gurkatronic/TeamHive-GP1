@@ -110,5 +110,10 @@ public class MainMenuManager : MonoBehaviour
         characterSelectBoxes[index].DisconnectPlayer();
     }
 
+
+    public void ExitGame() {
+        Application.Quit();
+    }
+
    
 }
