@@ -1,7 +1,9 @@
 using NaughtyAttributes;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public interface IPunchable {
     void Impact(Vector3 fromPos);
@@ -47,6 +49,7 @@ public class ComboObject : MonoBehaviour, IPunchable {
     private Vector3 startPos;
     private Quaternion startRot;
     private Vector3 anchorPos;
+    public Action attacked;
 
     private void Awake() {
         startPos = transform.position;
@@ -59,6 +62,10 @@ public class ComboObject : MonoBehaviour, IPunchable {
 
         if (col == null) {
             col = GetComponent<Collider>();
+        }
+
+        if(audioSource == null) {
+            audioSource = gameObject.AddComponent<AudioSource>();
         }
 
         defaultExcludeLayers = col.excludeLayers;
@@ -92,7 +99,7 @@ public class ComboObject : MonoBehaviour, IPunchable {
         if (currentPunch >= maxPunch) {
             return;
         }
-
+        attacked?.Invoke();
         //Sound goes here
         SoundManager.Instance.PlayRandomSound(RandomAudioType.GuitarRiff, audioSource);                
         anchorPos = transform.position;
@@ -164,6 +171,8 @@ public class ComboObject : MonoBehaviour, IPunchable {
     }
 
     private IEnumerator FlyAnimation(Vector3 forceDir, float powerMultiplier) {
+        //There could be a material flickering with white here so its easy to tell that its finished.
+        //Particle effect could also work here
         col.excludeLayers = defaultExcludeLayers;
         rb.isKinematic = false;
 
@@ -187,6 +196,15 @@ public class ComboObject : MonoBehaviour, IPunchable {
             yield return null;
         }
 
+        ResetCombo(); //reset combo after flying so it can recieve damage again
+        yield return null;
+
+    }
+
+    void ResetCombo() {
+        currentPunch = 0;
+        isComboActive = false;
+        comboTimer = 0;
     }
 
     [Button("Reset Object")]

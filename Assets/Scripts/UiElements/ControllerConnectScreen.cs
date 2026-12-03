@@ -1,0 +1,42 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+public class ControllerConnectScreen : MonoBehaviour
+{
+    public ControllerConnectMenu[] controllerConnectMenus;
+    public MultiplayerEventSystem multiplayerEventSystem;
+    ControllerDetector controllerDetector;
+    public Button startGameButton;
+    int activePlayers = 0;
+
+    private void Awake() {
+        controllerDetector = ControllerDetector.Instance;
+        controllerDetector.ChangeState(ControllerDetectorState.Gameplay);
+        //multiplayerEventSystem.SetSelectedGameObject();
+        
+    }
+
+    private void Update() {
+        PlayerSlot[] playerSlots = controllerDetector.slots;
+
+        for(int i = 0; i < playerSlots.Length; i++) {
+            if (playerSlots[i].isConnected && !controllerConnectMenus[i].showing) {
+                ControllerGlyphsScriptableObject controllerGlyphs = playerSlots[i].controllerGlyphs;
+                controllerConnectMenus[i].FillImages(controllerGlyphs.GetControllerGlyph(ControllerButtons.ButtonWest),
+                                                     controllerGlyphs.GetControllerGlyph(ControllerButtons.ButtonSouth),
+                                                     controllerGlyphs.GetControllerGlyph(ControllerButtons.ButtonEast),
+                                                     controllerGlyphs.GetControllerGlyph(ControllerButtons.ControllerSymbol));
+                activePlayers++;
+            }
+        }
+
+        if(activePlayers >= 2) {
+            startGameButton.interactable = true;
+        }
+        else {
+            startGameButton.interactable = false;
+        }
+    }
+}

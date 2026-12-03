@@ -19,6 +19,7 @@ public class PlayerSlot {
     public Gamepad gamepad;
     public bool isConnected;
     public ControllerGlyphsScriptableObject controllerGlyphs;
+    public Coroutine rumbleRoutine;
 }
 
 public enum ControllerDetectorState {
@@ -31,27 +32,32 @@ public class ControllerDetector : MonoBehaviour
 {
     public static ControllerDetector Instance;
 
+    [SerializeField] private RumbleLogic rumble;
+    
+
     [SerializeField] private Dictionary<ControllerTypes, ControllerGlyphsScriptableObject> masterGlyphLibrary;
     public PlayerSlot[] slots = new PlayerSlot[4];
     [SerializeField] ControllerDetectorState currentState = ControllerDetectorState.CharacterSelect;
     //this one will follow around the scenes so it will not be destroyed,
     //handle what happens when you add a controller or drop a controller in scenes
     [SerializeField] List<Gamepad> activeGamepads;
+    [SerializeField] RumbleType testRumble = RumbleType.Shock;
     IDisposable anyButtonListener;
 
     private void Awake() {
-        if(Instance != this) {
-            Instance = this;
+        if (Instance != null && Instance != this) {
+            Destroy(gameObject);
+            return;
         }
-        //DontDestroyOnLoad(this);
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
 
-        for(int i = 0; i < slots.Length; i++) {
+        for (int i = 0; i < slots.Length; i++) {
             slots[i] = new PlayerSlot { slotIndex = i };
         }
 
         
     }
-
 
     private void OnEnable() {
         anyButtonListener = InputSystem.onAnyButtonPress.Call(OnAnyButtonPress);
@@ -86,7 +92,7 @@ public class ControllerDetector : MonoBehaviour
         }
     }
     private void OnAnyButtonPress(InputControl control) {
-        Debug.Log("Some button pressed");
+        //Debug.Log("Some button pressed");
         if(currentState == ControllerDetectorState.Detection) {
             Debug.Log("Controller detector is just looking right now");
             return;
@@ -94,12 +100,16 @@ public class ControllerDetector : MonoBehaviour
         //Check what type of device it is. Should map this so keyboard can be used for one controller scheme
         // Ignore keyboards, mice, or non-gamepad devices
         if (control.device is not Gamepad gamepad) {
-            Debug.Log("This is not a gamepad");
+            //Debug.Log("This is not a gamepad");
             return;
         }
-        
 
-        for(int i = 0; i < slots.Length; i++) {
+        if (control.parent is UnityEngine.InputSystem.Controls.StickControl) {
+            return; 
+        }
+
+
+        for (int i = 0; i < slots.Length; i++) {
             if (slots[i].isConnected && slots[i].gamepad == gamepad)
                 return;
         }
@@ -109,6 +119,7 @@ public class ControllerDetector : MonoBehaviour
             if (!playerSlot.isConnected) {
                 playerSlot.user = InputUser.PerformPairingWithDevice(gamepad);
                 playerSlot.gamepad = gamepad;
+                playerSlot.controllerGlyphs = CheckControllerGlyphs(gamepad);
                 playerSlot.isConnected = true;
                 Debug.Log($"Player {i} joined with gamepad {gamepad.displayName}");
                 OnPlayerJoined(i);
@@ -136,13 +147,14 @@ public class ControllerDetector : MonoBehaviour
                     Debug.Log("Controller detector cant find main menu manager");
                     return;
                 }
-                mainMenu.ConnectPlayerToSelect(playerId);
+                mainMenu.ConnectPlayerToSelect(slots[playerId]);
                 //ADD from characterselect 
                 //this should call the mainmenu script
                 Debug.Log("This is characterselect join");
                 break;
             case ControllerDetectorState.Gameplay:
                 Debug.Log("This is GameplayJoin");
+                rumble.StartRumble(RumbleLevel.High, RumbleType.Shock, slots[playerId].gamepad);
                 break;
         }
     }
@@ -163,8 +175,36 @@ public class ControllerDetector : MonoBehaviour
             case ControllerDetectorState.Gameplay:
                 Debug.Log("Lost input in game");
 
+
                 break;
         }
+    }
+
+    ControllerGlyphsScriptableObject CheckControllerGlyphs(Gamepad gamepad) {
+        string gamepadName = gamepad.displayName;
+        gamepadName = gamepadName.ToLower();
+
+        foreach(ControllerTypes key in masterGlyphLibrary.Keys) {
+            foreach (string keyword in masterGlyphLibrary[key].controllerKeywords) {
+                Debug.Log("gamepadname: " + gamepadName + " keyword: " + keyword);
+                if(gamepadName.Contains(keyword, StringComparison.OrdinalIgnoreCase)) {
+                    return masterGlyphLibrary[key];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    [Button("Test rumble of first controller")]
+    public void TestRumble() {
+        Gamepad gamepad = slots[0].gamepad;
+        if(gamepad == null) {
+            Debug.Log("No controller on first slot");
+            return;
+        }
+
+        rumble.StartRumble(RumbleLevel.High, testRumble, gamepad);
     }
 
 }

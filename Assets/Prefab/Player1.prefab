@@ -225,6 +225,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   rb: {fileID: -376985538288645325}
+  audioSource: {fileID: 3068712551417277922}
 --- !u!54 &-376985538288645325
 Rigidbody:
   m_ObjectHideFlags: 0
