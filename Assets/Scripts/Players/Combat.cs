@@ -87,9 +87,11 @@ private void Awake()
                     int damageRand = Random.Range(0, 6);
                     SoundManager.Instance.PlayRandomSound(RandomAudioType.Punch, audioSource);
                     hitConnectFlashPlayer.PlayFeedbacks();
+
+
                     playerLogic.AddKills(idamage.OnDamage(playerLogic.attacks[attackNumber] + damageRand));
 
-                    if (playerLogic.killStreak >= playerLogic.streakNeededForRage)
+                    if (playerLogic.killStreak >= playerLogic.streakNeededForRage && !playerLogic.rageMode)
                         RageActivated();
                 }
             }

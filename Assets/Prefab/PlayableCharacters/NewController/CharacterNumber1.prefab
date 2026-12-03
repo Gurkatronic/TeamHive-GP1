@@ -2025,7 +2025,7 @@ MonoBehaviour:
   attackSphere: {fileID: 7617267661933627222}
   normalAttackLayers:
     serializedVersion: 2
-    m_Bits: 5120
+    m_Bits: 5376
   rageAttackLayers:
     serializedVersion: 2
     m_Bits: 5376
@@ -2230,8 +2230,8 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 128
-  uprightSpringStrength: 2200
-  uprightSpringDamper: 30
+  uprightSpringStrength: 150
+  uprightSpringDamper: 20
   maxSpeed: 12
   acceleration: 60
   maxAccelForce: 150
@@ -2277,6 +2277,8 @@ MonoBehaviour:
   jumpBufferTime: 0.15
   cameraTransform: {fileID: 0}
   isMoving: 0
+  isKnocked: 0
+  knockTime: 0.8
   animationControl: {fileID: 0}
 --- !u!114 &3530172452849359630
 MonoBehaviour:

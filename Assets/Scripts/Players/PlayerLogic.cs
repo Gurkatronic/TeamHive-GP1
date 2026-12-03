@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerLogic : MonoBehaviour, IDamageable, IPunchable
+public class PlayerLogic : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerSounds playerSounds;
     [SerializeField] SkinnedMeshRenderer meshRender;
@@ -219,7 +219,4 @@ public class PlayerLogic : MonoBehaviour, IDamageable, IPunchable
             return null;
     }
 
-    public void Impact(Vector3 fromPos) {
-        
-    }
 }

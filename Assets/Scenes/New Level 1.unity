@@ -17783,6 +17783,59 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 793585062}
   m_SourcePrefab: {fileID: 100100000, guid: c7b23535e021ee347b09322d15e7da86, type: 3}
+--- !u!1 &830897859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 830897861}
+  - component: {fileID: 830897860}
+  m_Layer: 0
+  m_Name: per
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &830897860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830897859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84acf1d56de6e9a499ffeeeb0a0f1ab3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistantMemory
+  debugPackage:
+    playerSlots: []
+    activePlayers: []
+    selectedCharacters: []
+  lastSessionPackage:
+    playerSlots: []
+    activePlayers: []
+    selectedCharacters: []
+  DebugMode: 0
+--- !u!4 &830897861
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830897859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -26.77745, y: 2.6997, z: 11.47051}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &838369588
 GameObject:
   m_ObjectHideFlags: 0
@@ -43808,3 +43861,4 @@ SceneRoots:
   - {fileID: 2083084668}
   - {fileID: 2025439923}
   - {fileID: 71259173}
+  - {fileID: 830897861}

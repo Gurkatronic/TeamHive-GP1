@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider), typeof(Rigidbody))]
-public class GoofyPlayerController : MonoBehaviour {
+public class GoofyPlayerController : MonoBehaviour, IPunchable {
     [Header("Hover Spring")]
     [SerializeField] private float rideHeight = 1.2f;
     [SerializeField] private float rayLength = 2.0f;
@@ -53,6 +53,9 @@ public class GoofyPlayerController : MonoBehaviour {
     private InputAction moveAction;
     private InputAction jumpAction;
     [SerializeField] bool isMoving = false;
+    [SerializeField] bool isKnocked = false;
+    [SerializeField] float knockTime = 0.8f;
+    ActionTimer knockTimer;
 
     [Header("Animation Controller")]
     [SerializeField] AnimationControl animationControl;
@@ -83,6 +86,10 @@ public class GoofyPlayerController : MonoBehaviour {
 
 
         cameraTransform = Camera.main.transform;
+    }
+
+    void ActivateTimers() {
+        knockTimer = new(knockTime);
     }
 
     private void OnEnable() {
@@ -269,5 +276,17 @@ public class GoofyPlayerController : MonoBehaviour {
         camRight.Normalize();
 
         return (camForward * input.z) + (camRight * input.x);
+    }
+
+    public void Impact(Vector3 fromPos) {
+        float force = 100f;
+        Vector3 forceDir = fromPos - transform.position;
+        forceDir.Normalize();
+        forceDir.y += 1;
+        Vector3 rotatePower = new Vector3(30, 10, 10);
+
+        rb.AddTorque(rotatePower * force, ForceMode.Impulse);
+        rb.AddForce(forceDir * force, ForceMode.Impulse);
+
     }
 }
