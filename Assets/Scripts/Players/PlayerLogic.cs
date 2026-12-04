@@ -41,6 +41,7 @@ public class PlayerLogic : MonoBehaviour, IDamageable
     [SerializeField] float InvunTime = 2;
 
     [SerializeField] MMF_Player feelGetHitPlayer;
+    [SerializeField] MMF_Player feelGetStunned;
     [SerializeField] bool invunActive = false;
     ActionTimer knockDownTimer;
     ActionTimer InvunTimer;
@@ -124,6 +125,8 @@ public class PlayerLogic : MonoBehaviour, IDamageable
 
     public void Stun(float duration)
     {
+        feelGetStunned.PlayFeedbacks();
+        ControllerDetector.Instance.RumbleController(playerIndex, RumbleType.Shock);
         stunned = true;
         stunTimeLeft = duration;
     }

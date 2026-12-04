@@ -93,10 +93,14 @@ public class GameManager : MonoBehaviour
         }
 
         scoreManager = new(currentPlayerCount);
+    }
+
+    public void RelicPickStart() {
         uiManager.StartClock();
         SoundManager.Instance.StartMusic();
         roomEnemySpawner.spawnActive = true;
     }
+
     public void KickPlayer() {
         
     }

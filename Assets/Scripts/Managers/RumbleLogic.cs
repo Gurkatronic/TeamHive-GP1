@@ -107,4 +107,13 @@ public class RumbleLogic : MonoBehaviour
 
         return (left, right);
     }
+
+    private void OnApplicationQuit() {
+        InputSystem.ResetHaptics();
+    }
+
+    private void OnApplicationFocus(bool focus) {
+        if (!focus)
+            InputSystem.ResetHaptics();
+    }
 }

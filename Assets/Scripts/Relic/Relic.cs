@@ -53,19 +53,35 @@ public class Relic : MonoBehaviour, IDamageable
     Collider relicCollider;
     float cooldownTimer = 0f;
 
+    [Header("Feel components for Ticking")]
     [SerializeField] MMF_Player feelPlayerHit;
     [SerializeField] MMF_Player feelPlayerPickedUp;
     [SerializeField] MMF_Player feelPlayerGlow;
     [SerializeField] MMF_Player feelRelicOnGround;
     [SerializeField] float lowBeepDuration = 0.1f;
     [SerializeField] float highBeepDuration = 1f;
+    [SerializeField] float lowScaleSpeed = 20;
+    [SerializeField] float highScaleSpeed = 50;
+    [SerializeField] float lowFlickerDur = 0.1f;
+    [SerializeField] float highFlickerDur = 0.02f;
     MMF_Light glowLight;
+    MMF_ScaleShake tickScaleShake;
+    MMF_Flicker tickFlicker;
+    [Space(10)]
+
+    [Header("Starting game components")]
+    [SerializeField] bool firstGrabbed = false;
+    [SerializeField] Light tickLight;
+    [SerializeField] Light startLight;
 
     private void Awake()
     {
         damageProtectTimer = new(protectMaxTime);
         relicCollider = GetComponent<Collider>();
         glowLight = feelPlayerGlow.GetFeedbackOfType<MMF_Light>();
+        tickScaleShake = feelPlayerGlow.GetFeedbackOfType<MMF_ScaleShake>();
+        tickFlicker = feelPlayerGlow.GetFeedbackOfType<MMF_Flicker>();
+
         relicCollider.isTrigger = true;
 
         if (Instance != null && Instance != this)
@@ -114,8 +130,16 @@ public class Relic : MonoBehaviour, IDamageable
             }
         }
 
-        float glowTickTime = Mathf.Lerp(highBeepDuration, lowBeepDuration, holdTimer / maxHoldTime);
+        float normalizedHoldTime = holdTimer / maxHoldTime;
+
+        float glowTickTime = Mathf.Lerp(highBeepDuration, lowBeepDuration, normalizedHoldTime);
+        float scaleTickTime = Mathf.Lerp(lowScaleSpeed, highScaleSpeed, normalizedHoldTime);
+        float flickTickTime = Mathf.Lerp(lowFlickerDur, highFlickerDur, normalizedHoldTime);
+
         glowLight.Duration = glowTickTime;
+        tickScaleShake.ShakeSpeed = scaleTickTime;
+        tickFlicker.FlickerDuration = flickTickTime;
+
         if(holdTimer > 0.1f && !feelPlayerGlow.IsPlaying) {
             feelPlayerGlow.PlayFeedbacks();
         }
@@ -148,6 +172,10 @@ public class Relic : MonoBehaviour, IDamageable
         PlayerLogic player = other.GetComponent<PlayerLogic>();
         if (player == null || player.knockedDown || player.stunned) return;
 
+        if(!firstGrabbed) {
+            FirstPickup();
+        }
+
         holder = player;
         audioSource.PlayOneShot(sounds.pickSound);
         holder.hasRelic = true;
@@ -157,6 +185,15 @@ public class Relic : MonoBehaviour, IDamageable
         Debug.Log("relic picked up by " + player.name);
     }
 
+    void FirstPickup() {
+        //Here the game should start with all its effects
+        tickLight.enabled = true;
+        startLight.enabled = false;
+        firstGrabbed = true;
+        GameManager.Instance.RelicPickStart();
+        Debug.Log("GAME start from relic");
+    }
+
     public void Drop()
     {
         transform.position = holder.transform.position;
@@ -164,9 +201,10 @@ public class Relic : MonoBehaviour, IDamageable
         holder.relicSpeedMultiplier = 1f;
         holder = null;
         cooldownTimer = pickupCooldown;
+
+        //Sound + Feedback
         audioSource.PlayOneShot(sounds.dropSound);
         feelPlayerPickedUp.PlayFeedbacks();
-        Debug.Log("relic dropped");
     }
 
     void OnMaxTimeReached()
