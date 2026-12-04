@@ -64,6 +64,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private List<RandomAudio> randomAudios = new();
 
     [SerializeField] private AudioSource bgSoundSource;
+    [SerializeField] private AudioSource ambienceSource;
 
 
     /// <summary>
@@ -150,6 +151,14 @@ public class SoundManager : MonoBehaviour
         if(bgSoundSource == null) {
             bgSoundSource = GetComponent<AudioSource>();
         }
+    }
+
+    public void AmbienceStart() {
+
+    }
+
+    public void FadeInMusic() {
+
     }
 
     public void StartMusic() {
