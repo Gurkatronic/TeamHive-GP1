@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Random = UnityEngine.Random;
 using Unity.Mathematics;
+using System.Collections;
 
 public enum PlayerSoundType {
     Hurt,
@@ -154,11 +155,33 @@ public class SoundManager : MonoBehaviour
     }
 
     public void AmbienceStart() {
-
+        ambienceSource.Play();
     }
 
     public void FadeInMusic() {
+        float fadeTime = 2f;
+        StartMusic();
+        StartCoroutine(FadeSound(ambienceSource, 0f, fadeTime));
+        StartCoroutine(FadeSound(bgSoundSource, 1f, fadeTime));
+    }
 
+    IEnumerator FadeSound(AudioSource audioSource, float target, float maxTime) {
+        ActionTimer time = new(maxTime);
+        float startTime = audioSource.volume;
+
+        if(!time.UpdateTimer()) {
+
+            float newVol = Mathf.Lerp(startTime, target, time.NormalizedTime());
+            audioSource.volume = newVol;
+            yield return null;
+        }
+
+        audioSource.volume = target;
+        if(target <= 0.1) {
+            audioSource.Stop();
+        }
+
+        yield return null;
     }
 
     public void StartMusic() {

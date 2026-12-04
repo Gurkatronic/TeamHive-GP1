@@ -72,7 +72,7 @@ public class Relic : MonoBehaviour, IDamageable
     [Header("Starting game components")]
     [SerializeField] bool firstGrabbed = false;
     [SerializeField] Light tickLight;
-    [SerializeField] Light startLight;
+    [SerializeField] GameObject startLight;
 
     private void Awake()
     {
@@ -187,8 +187,8 @@ public class Relic : MonoBehaviour, IDamageable
 
     void FirstPickup() {
         //Here the game should start with all its effects
+        startLight.SetActive(false);
         tickLight.enabled = true;
-        startLight.enabled = false;
         firstGrabbed = true;
         GameManager.Instance.RelicPickStart();
         Debug.Log("GAME start from relic");

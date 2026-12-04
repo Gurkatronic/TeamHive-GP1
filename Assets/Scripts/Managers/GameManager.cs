@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] ScoreManager scoreManager;
     [SerializeField] RoomEnemySpawner roomEnemySpawner;
     [SerializeField] public UiManager uiManager;
+    [SerializeField] LoseScreenLogic LoseScreenLogic;
     [SerializeField] SceneMaster sceneMaster;
     [SerializeField] SessionPackage currentSession;
     [SerializeField] PlayableCharacterScriptableObject[] debugPlayerScripts;
@@ -50,6 +51,11 @@ public class GameManager : MonoBehaviour
             scoreManager = new(currentPlayerCount);
             Debug.Log("playerCount: " + currentPlayerCount);
             uiManager.ShowUi(currentPlayerCount);
+        }
+        else {
+            ControllerDetector.Instance.SaveControllers();
+            TestSessionPackage();
+            TestSpawnPlayers();
         }
     }
 
@@ -91,13 +97,15 @@ public class GameManager : MonoBehaviour
                 pLogic.playerIndex = i;
             }
         }
+        SoundManager.Instance.AmbienceStart();
+        LoseScreenLogic.RollImage();
 
         scoreManager = new(currentPlayerCount);
     }
 
     public void RelicPickStart() {
         uiManager.StartClock();
-        SoundManager.Instance.StartMusic();
+        SoundManager.Instance.FadeInMusic();
         roomEnemySpawner.spawnActive = true;
     }
 

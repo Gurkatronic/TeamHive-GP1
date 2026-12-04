@@ -8,18 +8,27 @@ public class ControllerConnectScreen : MonoBehaviour
     public ControllerConnectMenu[] controllerConnectMenus;
     public MultiplayerEventSystem multiplayerEventSystem;
     ControllerDetector controllerDetector;
+
+    public Button switchLeft;
+    public Button switchRight;
     public Button startGameButton;
     int activePlayers = 0;
 
     private void Awake() {
         controllerDetector = ControllerDetector.Instance;
         controllerDetector.ChangeState(ControllerDetectorState.Gameplay);
+        multiplayerEventSystem.SetSelectedGameObject(switchLeft.gameObject);
         //multiplayerEventSystem.SetSelectedGameObject();
-        
+
     }
 
     private void Update() {
         PlayerSlot[] playerSlots = controllerDetector.slots;
+
+        if(playerSlots == null) {
+            Debug.Log("Slots null");
+            return;
+        }
 
         for(int i = 0; i < playerSlots.Length; i++) {
             if (playerSlots[i].isConnected && !controllerConnectMenus[i].showing) {
@@ -37,6 +46,11 @@ public class ControllerConnectScreen : MonoBehaviour
         }
         else {
             startGameButton.interactable = false;
+        }
+
+        if(multiplayerEventSystem.currentSelectedGameObject == null) {
+            multiplayerEventSystem.SetSelectedGameObject(switchLeft.gameObject);
+
         }
     }
 }

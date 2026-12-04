@@ -12,6 +12,7 @@ public class MapSelectBox : MonoBehaviour
         public string SceneName;
     }
 
+    [SerializeField] Material staticMaterial;
     [SerializeField] SceneMaster sceneMaster;
     [SerializeField] Image mapImage;
     [SerializeField] MMF_Player switchPlayer;
@@ -22,9 +23,12 @@ public class MapSelectBox : MonoBehaviour
     public List<MapOption> mapOptions;
 
     int currentChoice = 0;
+    Material[] tvMaterials;
+    const int changePos = 1;
 
     private void Awake() {
         SaveMapOptions(mapOptions[currentChoice]);
+        tvMaterials = tvMeshRend.materials;
     }
 
     public void ChangeMap(int step) {
@@ -40,13 +44,23 @@ public class MapSelectBox : MonoBehaviour
         }
 
         SaveMapOptions(mapOptions[currentChoice]);
+        ShowStatic();
     }
 
 
     void SaveMapOptions(MapOption mapOption) {
         currentMap = mapOption;
-        Material[] tempMats = tvMeshRend.materials;
-
         sceneMaster.ChangeDestination(currentMap.SceneName);
+    }
+
+    void ShowStatic() {
+        tvMaterials[changePos] = staticMaterial;
+        tvMeshRend.materials = tvMaterials;
+        Invoke(nameof(ShowMap), 0.2f);
+    }
+
+    void ShowMap() {
+        tvMaterials[changePos] = mapOptions[currentChoice].mapMat;
+        tvMeshRend.materials = tvMaterials;
     }
 }

@@ -56,7 +56,7 @@ public class ControllerDetector : MonoBehaviour
             slots[i] = new PlayerSlot { slotIndex = i };
         }
 
-        
+
     }
 
     private void OnEnable() {
@@ -224,6 +224,14 @@ public class ControllerDetector : MonoBehaviour
             StopCoroutine(slots[playerIndex].rumbleRoutine);
 
         slots[playerIndex].rumbleRoutine = rumble.StartRumble(RumbleLevel.Medium, rumbleType, gamepad);
+    }
+
+    public void ClearControllers() {
+        slots = new PlayerSlot[4];
+
+        for (int i = 0; i < slots.Length; i++) {
+            slots[i] = new PlayerSlot { slotIndex = i };
+        }
     }
 
 }

@@ -54,6 +54,10 @@ public class MainMenuManager : MonoBehaviour
 
         SwapScreen(MenuState.MainMenu);
     }
+
+    private void Start() {
+        ControllerDetector.Instance.ClearControllers();
+    }
     public void Update()
     {
         if (lastSelectedObj == null) return;

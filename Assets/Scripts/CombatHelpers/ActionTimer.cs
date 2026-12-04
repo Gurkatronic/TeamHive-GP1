@@ -32,4 +32,8 @@ public class ActionTimer
     public void ResetTimer() {
         currentTime = 0;
     }
+    
+    public float NormalizedTime() {
+        return maxTime / currentTime;
+    }
 }
