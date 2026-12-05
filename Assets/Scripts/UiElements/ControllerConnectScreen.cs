@@ -1,17 +1,22 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class ControllerConnectScreen : MonoBehaviour
 {
     public ControllerConnectMenu[] controllerConnectMenus;
     public MultiplayerEventSystem multiplayerEventSystem;
+    [SerializeField] AudioSource characterVoiceSource;
     ControllerDetector controllerDetector;
 
     public Button switchLeft;
     public Button switchRight;
     public Button startGameButton;
+
+    [SerializeField] List<PlayableCharacterScriptableObject> playableCharacters = new();
     int activePlayers = 0;
 
     private void Awake() {
@@ -38,6 +43,7 @@ public class ControllerConnectScreen : MonoBehaviour
                                                      controllerGlyphs.GetControllerGlyph(ControllerButtons.ButtonEast),
                                                      controllerGlyphs.GetControllerGlyph(ControllerButtons.ControllerSymbol));
                 activePlayers++;
+                SelectCharacterVoice(i);
             }
         }
 
@@ -52,5 +58,10 @@ public class ControllerConnectScreen : MonoBehaviour
             multiplayerEventSystem.SetSelectedGameObject(switchLeft.gameObject);
 
         }
+    }
+
+    void SelectCharacterVoice(int playerIndex) {
+        PlayerSounds pSounds = playableCharacters[playerIndex].playerSounds;
+        characterVoiceSource.PlayOneShot(pSounds.soundDict[PlayerSoundType.CharacterSelect]);
     }
 }

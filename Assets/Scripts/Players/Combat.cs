@@ -15,7 +15,7 @@ public class Combat : MonoBehaviour
     public ParticleSystem rageParticleSystem;
 
     [SerializeField] MMF_Player hitConnectFlashPlayer;
-    private Animator animator;
+    [SerializeField] private Animator animator;
     int attackNumber = 0;
 
     float animationDelayAttackTime = 0.2f;
@@ -25,7 +25,6 @@ private void Awake()
     {
         playerLogic = GetComponent<PlayerLogic>();
         audioSource = GetComponent<AudioSource>();
-        animator = GetComponentInChildren<Animator>();
         attackSphere.attackLayers = normalAttackLayers;
     }
     public void OnAttack(InputAction.CallbackContext context)
