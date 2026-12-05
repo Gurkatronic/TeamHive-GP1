@@ -11,4 +11,5 @@ public class PlayableCharacterScriptableObject : ScriptableObject
     [HideInInspector] public Color outlineColor;
     public GameObject characterPrefab;
     public PlayerSounds playerSounds;
+    public GameObject fbxSkin;
 }

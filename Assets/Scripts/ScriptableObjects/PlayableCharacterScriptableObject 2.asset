@@ -26,3 +26,4 @@ MonoBehaviour:
       value: {fileID: 0}
     - key: 5
       value: {fileID: 0}
+  fbxSkin: {fileID: 919132149155446097, guid: 98277b2d23e3d4c44b48669bd280d70f, type: 3}

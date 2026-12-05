@@ -38,6 +38,8 @@ public class ControllerConnectScreen : MonoBehaviour
         for(int i = 0; i < playerSlots.Length; i++) {
             if (playerSlots[i].isConnected && !controllerConnectMenus[i].showing) {
                 ControllerGlyphsScriptableObject controllerGlyphs = playerSlots[i].controllerGlyphs;
+                controllerConnectMenus[i].ControllerInfo(i, playerSlots[i].gamepad, this);
+                controllerConnectMenus[i].PlayableCharacterLockIn(playableCharacters[i]);
                 controllerConnectMenus[i].FillImages(controllerGlyphs.GetControllerGlyph(ControllerButtons.ButtonWest),
                                                      controllerGlyphs.GetControllerGlyph(ControllerButtons.ButtonSouth),
                                                      controllerGlyphs.GetControllerGlyph(ControllerButtons.ButtonEast),
@@ -63,5 +65,30 @@ public class ControllerConnectScreen : MonoBehaviour
     void SelectCharacterVoice(int playerIndex) {
         PlayerSounds pSounds = playableCharacters[playerIndex].playerSounds;
         characterVoiceSource.PlayOneShot(pSounds.soundDict[PlayerSoundType.CharacterSelect]);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="playerIndex">The controller slot</param>
+    /// <param name="charIndex">the character in the list</param>
+    /// <param name="direction">left or right</param>
+    public void SwitchCharacter(int playerIndex, int charIndex, int direction) {
+        int maxPlayables = playableCharacters.Count-1;
+        int newChoice = charIndex += direction;
+
+        if (newChoice > maxPlayables)
+            newChoice = 0;
+        if (newChoice < 0)
+            newChoice = maxPlayables;
+        GameObject fbxSkin = playableCharacters[newChoice].fbxSkin;
+
+        //Here there should be check to see if the character is unlocked.
+        //For now just have it unlocked
+        
+        controllerConnectMenus[playerIndex].SwitchSkin(fbxSkin);
+        controllerConnectMenus[playerIndex].characterSlot = newChoice;
+        controllerConnectMenus[playerIndex].PlayableCharacterLockIn(playableCharacters[newChoice]);
+
     }
 }

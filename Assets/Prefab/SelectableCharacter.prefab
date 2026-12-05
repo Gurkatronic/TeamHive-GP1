@@ -929,6 +929,7 @@ GameObject:
   m_Component:
   - component: {fileID: 41978791531487149}
   - component: {fileID: 5387865661398066919}
+  - component: {fileID: 1047449165991338963}
   m_Layer: 11
   m_Name: SelectableCharacter
   m_TagString: Player
@@ -974,6 +975,25 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1047449165991338963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6468227348210384420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf66a6c7197f362459128f14b38069e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FbxSkinSwitcher
+  TargetAnimator: {fileID: 5387865661398066919}
+  TargetRenderer: {fileID: 2237554395676086520}
+  TargetSkeletonRoot: {fileID: 5234273759429942652}
+  SourceFbxPrefab: {fileID: 0}
+  OutlineMaterial: {fileID: 0}
+  IncludeOutline: 0
+  ApplyOnStart: 1
 --- !u!1 &6710095277990531330
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,7 +2,7 @@ using NaughtyAttributes;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FbxSkinSwitcher : MonoBehaviour {
+public class MeshCopyAnimator : MonoBehaviour {
     public Animator TargetAnimator;
     public SkinnedMeshRenderer TargetRenderer;
     public Transform TargetSkeletonRoot;
